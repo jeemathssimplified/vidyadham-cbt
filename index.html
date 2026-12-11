@@ -34,6 +34,11 @@
     .option { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
     .option:hover { border-color: #93c5fd; background: #eff6ff; }
     .option.selected { border-color: var(--blue); background: #dbeafe; }
+    .ntq-box { max-width: 280px; background: #f8fafc; padding: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .ntq-input { font-size: 1.2rem; font-weight: 700; text-align: right; margin-bottom: 10px; background: #fff; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .key-btn { background: #e2e8f0; color: #0f172a; padding: 10px 0; font-size: 1rem; border-radius: 5px; }
+    .key-btn:hover { background: #cbd5e1; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
     .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
     .p-btn { padding: 7px 0; border-radius: 5px; font-weight: 600; font-size: 0.85rem; background: #e2e8f0; color: #334155; }
@@ -140,6 +145,66 @@
     }
   }
 
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function extractNumericValue(optStr) {
+    return parseFloat(String(optStr).replace(/\$/g, "").trim());
+  }
+
+  function prepareQuestions(rawQuestions) {
+    const processed = rawQuestions.map((q, i) => {
+      const subject = q.subject || (rawQuestions.length === 75
+        ? (i < 25 ? "Physics" : i < 50 ? "Chemistry" : "Mathematics")
+        : "Mathematics");
+
+      const isNTQ = q.type === "numerical" ||
+                    String(q.question).includes("[Section-B Numerical]") ||
+                    (rawQuestions.length === 75 && (i % 25 >= 20));
+
+      if (isNTQ) {
+        const numAnswer = q.answer !== undefined
+          ? parseFloat(q.answer)
+          : extractNumericValue(q.options[q.correct]);
+        return {
+          ...q,
+          subject,
+          isNTQ: true,
+          numAnswer
+        };
+      } else {
+        const indexedOpts = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correct
+        }));
+        shuffleArray(indexedOpts);
+        return {
+          ...q,
+          subject,
+          isNTQ: false,
+          options: indexedOpts.map(o => o.text),
+          correct: indexedOpts.findIndex(o => o.isCorrect)
+        };
+      }
+    });
+
+    // Group by subject while keeping Section-A (MCQ) first and Section-B (NTQ) at positions 21-25
+    const subjectOrder = [...new Set(processed.map(q => q.subject))];
+    let finalQuestions = [];
+    subjectOrder.forEach(sub => {
+      const subMCQs = shuffleArray(processed.filter(q => q.subject === sub && !q.isNTQ));
+      const subNTQs = shuffleArray(processed.filter(q => q.subject === sub && q.isNTQ));
+      finalQuestions = finalQuestions.concat(subMCQs, subNTQs);
+    });
+
+    return finalQuestions;
+  }
+
   async function loadCatalog() {
     const sel = document.getElementById("paperSelect");
     try {
@@ -163,18 +228,11 @@
     if (!meta) return;
 
     const res = await fetch(meta.file);
-    activePaper = await res.json();
-    activePaper.meta = meta;
-
-    activePaper.questions.forEach((q, i) => {
-      if (!q.subject) {
-        if (activePaper.questions.length === 75) {
-          q.subject = i < 25 ? "Physics" : i < 50 ? "Chemistry" : "Mathematics";
-        } else {
-          q.subject = "Mathematics";
-        }
-      }
-    });
+    const rawData = await res.json();
+    activePaper = {
+      meta,
+      questions: prepareQuestions(rawData.questions)
+    };
 
     const total = activePaper.questions.length;
     responses = Array(total).fill(null);
@@ -219,21 +277,63 @@
     const q = activePaper.questions[idx];
 
     renderSubjectTabs();
-    document.getElementById("qNumberLabel").textContent = `[${q.subject}] Question ${idx + 1} of ${activePaper.questions.length}`;
+    const typeLabel = q.isNTQ ? "Numerical Value (NTQ)" : "Single Choice MCQ";
+    document.getElementById("qNumberLabel").textContent = `[${q.subject} • ${typeLabel}] Question ${idx + 1} of ${activePaper.questions.length}`;
+
     const qBody = document.getElementById("qBody");
     qBody.innerHTML = q.question;
 
     const optList = document.getElementById("optionsList");
-    optList.innerHTML = q.options.map((opt, i) => `
-      <div class="option ${responses[idx] === i ? 'selected' : ''}" onclick="selectOption(${i})">
-        <strong>(${String.fromCharCode(65 + i)})</strong>
-        <div>${opt}</div>
-      </div>
-    `).join("");
+    if (q.isNTQ) {
+      const curVal = responses[idx] !== null ? responses[idx] : "";
+      optList.innerHTML = `
+        <div class="ntq-box">
+          <label style="font-size:0.85rem;font-weight:600;color:#475569;display:block;margin-bottom:6px;">
+            Enter Numerical Answer (Round to 2 decimal places if needed):
+          </label>
+          <input type="text" id="ntqInput" class="ntq-input" value="${curVal}" oninput="handleNtqInput(this.value)" placeholder="0" />
+          <div class="keypad">
+            ${["7","8","9","4","5","6","1","2","3","0",".","-"].map(k =>
+              `<button type="button" class="key-btn" onclick="pressKey('${k}')">${k}</button>`
+            ).join("")}
+            <button type="button" class="key-btn" style="grid-column: span 2; background:#fee2e2; color:#991b1b;" onclick="backspaceNtq()">Backspace</button>
+            <button type="button" class="key-btn" style="background:#e2e8f0;" onclick="clearResponse()">Clear</button>
+          </div>
+        </div>
+      `;
+    } else {
+      optList.innerHTML = q.options.map((opt, i) => `
+        <div class="option ${responses[idx] === i ? 'selected' : ''}" onclick="selectOption(${i})">
+          <strong>(${String.fromCharCode(65 + i)})</strong>
+          <div>${opt}</div>
+        </div>
+      `).join("");
+    }
 
     renderMath(qBody);
     renderMath(optList);
     renderPalette();
+  }
+
+  function handleNtqInput(val) {
+    const cleaned = val.trim();
+    responses[currentIdx] = cleaned === "" ? null : cleaned;
+  }
+
+  function pressKey(ch) {
+    const inp = document.getElementById("ntqInput");
+    if (!inp) return;
+    if (ch === "-" && inp.value.length > 0) return;
+    if (ch === "." && inp.value.includes(".")) return;
+    inp.value += ch;
+    handleNtqInput(inp.value);
+  }
+
+  function backspaceNtq() {
+    const inp = document.getElementById("ntqInput");
+    if (!inp) return;
+    inp.value = inp.value.slice(0, -1);
+    handleNtqInput(inp.value);
   }
 
   function selectOption(optIdx) {
@@ -241,8 +341,13 @@
     loadQuestion(currentIdx);
   }
 
+  function hasValidAnswer(idx) {
+    const r = responses[idx];
+    return r !== null && String(r).trim() !== "" && String(r).trim() !== "-" && String(r).trim() !== ".";
+  }
+
   function saveAndNext() {
-    status[currentIdx] = responses[currentIdx] !== null ? "answered" : "not-answered";
+    status[currentIdx] = hasValidAnswer(currentIdx) ? "answered" : "not-answered";
     if (currentIdx + 1 < activePaper.questions.length) loadQuestion(currentIdx + 1);
     else renderPalette();
   }
@@ -270,6 +375,15 @@
     `).join("");
   }
 
+  function checkCorrect(q, userResp) {
+    if (q.isNTQ) {
+      const val = parseFloat(userResp);
+      if (isNaN(val)) return false;
+      return Math.abs(val - q.numAnswer) <= 0.01;
+    }
+    return userResp === q.correct;
+  }
+
   async function submitExam(auto = false) {
     if (!auto && !confirm("Are you sure you want to submit the test?")) return;
     clearInterval(timerInterval);
@@ -279,8 +393,9 @@
 
     activePaper.questions.forEach((q, i) => {
       if (!subScores[q.subject]) subScores[q.subject] = 0;
-      if (responses[i] === null) unattempted++;
-      else if (responses[i] === q.correct) {
+      if (!hasValidAnswer(i)) {
+        unattempted++;
+      } else if (checkCorrect(q, responses[i])) {
         correct++;
         subScores[q.subject] += 4;
       } else {
@@ -308,8 +423,10 @@
 
     const rev = document.getElementById("solutionsReview");
     rev.innerHTML = activePaper.questions.map((q, i) => {
-      const userAns = responses[i] !== null ? String.fromCharCode(65 + responses[i]) : "None";
-      const rightAns = String.fromCharCode(65 + q.correct);
+      const userAns = hasValidAnswer(i)
+        ? (q.isNTQ ? responses[i] : String.fromCharCode(65 + responses[i]))
+        : "None";
+      const rightAns = q.isNTQ ? q.numAnswer : String.fromCharCode(65 + q.correct);
       return `
         <div style="border-bottom:1px solid #e2e8f0;padding:16px 0;">
           <div><strong>Q${i + 1} [${q.subject}].</strong> ${q.question}</div>
@@ -335,7 +452,13 @@
             rollNo: document.getElementById("rollNo").value.trim(),
             paperId: activePaper.meta.id,
             paperTitle: activePaper.meta.title,
-            correct, incorrect, unattempted, netScore
+            correct,
+            incorrect,
+            unattempted,
+            netScore,
+            physicsScore: subScores["Physics"],
+            chemistryScore: subScores["Chemistry"],
+            mathsScore: subScores["Mathematics"]
           })
         });
         syncEl.textContent = "Score recorded in master scoreboard.";
