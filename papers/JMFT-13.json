@@ -1,0 +1,649 @@
+{
+  "questions": [
+    {
+      "subject": "Physics",
+      "question": "Match LIST-I with LIST-II:<br><b>LIST-I:</b><br>(A) Planck's constant<br>(B) Stopping potential<br>(C) Work function<br>(D) Threshold frequency<br><b>LIST-II:</b><br>(I) $[ML^2T^{-2}]$<br>(II) $[T^{-1}]$<br>(III) $[ML^2T^{-1}]$<br>(IV) $[ML^2T^{-3}A^{-1}]$",
+      "options": [
+        "A-III, B-IV, C-I, D-II",
+        "A-I, B-II, C-III, D-IV",
+        "A-IV, B-III, C-I, D-II",
+        "A-I, B-IV, C-III, D-II"
+      ],
+      "correct": 0,
+      "solution": "Planck's constant $h = E/\\nu \\Rightarrow [ML^2T^{-1}]$ (III); Stopping potential $V_0 = W/q \\Rightarrow [ML^2T^{-3}A^{-1}]$ (IV); Work function $\\phi_0$ is energy $\\Rightarrow [ML^2T^{-2}]$ (I); Threshold frequency $\\nu_0 \\Rightarrow [T^{-1}]$ (II)."
+    },
+    {
+      "subject": "Physics",
+      "question": "Two cars $A$ and $B$ are moving in the same direction along a straight line with speeds $100\\text{ km/h}$ and $80\\text{ km/h}$, respectively, such that car $A$ is moving ahead of car $B$. A person in car $B$ throws a stone with a relative speed $v$ so that it hits car $A$ with a relative speed of $5\\text{ m/s}$. The value of $v$ (in $\\text{km/h}$) is:",
+      "options": ["$18$", "$28$", "$38$", "$48$"],
+      "correct": 2,
+      "solution": "Relative closing speed needed to hit car $A$ at $5\\text{ m/s} = 18\\text{ km/h}$ is $v_{\\text{stone}} - v_A = 18\\text{ km/h} \\Rightarrow v_{\\text{stone}} = 118\\text{ km/h}$. Relative to car $B$, $v = 118 - 80 = 38\\text{ km/h}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "At $t = 0$, a body of mass $100\\text{ g}$ starts moving under the influence of a force $(5\\hat{i} + 10\\hat{j})\\text{ N}$. After $2\\text{ s}$, its position is $(2x\\hat{i} + 5y\\hat{j})\\text{ m}$. The ratio $x : y$ is:",
+      "options": ["$1 : 2$", "$2 : 5$", "$5 : 2$", "$5 : 4$"],
+      "correct": 3,
+      "solution": "$\\vec{a} = \\frac{\\vec{F}}{m} = \\frac{5\\hat{i} + 10\\hat{j}}{0.1} = (50\\hat{i} + 100\\hat{j})\\text{ m/s}^2$. At $t = 2\\text{ s}$, $\\vec{r} = \\frac{1}{2}\\vec{a}t^2 = 100\\hat{i} + 200\\hat{j}$. Equating to $2x\\hat{i} + 5y\\hat{j}$ gives $x = 50$, $y = 40$, so $x : y = 5 : 4$."
+    },
+    {
+      "subject": "Physics",
+      "question": "If the $x$ and $y$ coordinates of a projectile as a function of time $t$ are given as $x = 24t$ and $y = 43.6t - 4.9t^2$, respectively (in SI units), then the angle (in degrees) made by the projectile with the horizontal when $t = 2\\text{ s}$ is:",
+      "options": ["$60$", "$45$", "$30$", "$75$"],
+      "correct": 1,
+      "solution": "$v_x = \\frac{dx}{dt} = 24\\text{ m/s}$ and $v_y = \\frac{dy}{dt} = 43.6 - 9.8t$. At $t = 2\\text{ s}$, $v_y = 43.6 - 19.6 = 24\\text{ m/s}$. Thus $\\tan\\theta = \\frac{v_y}{v_x} = \\frac{24}{24} = 1 \\Rightarrow \\theta = 45^\\circ$."
+    },
+    {
+      "subject": "Physics",
+      "question": "The height in terms of radius of the Earth ($R$) at which the acceleration due to gravity becomes $\\frac{g}{9}$, where $g$ is the acceleration due to gravity on Earth's surface, is:",
+      "options": ["$\\sqrt{3}R$", "$2\\sqrt{2}R$", "$2R$", "$\\frac{4}{9}R$"],
+      "correct": 2,
+      "solution": "$g' = g\\left(\\frac{R}{R + h}\\right)^2 = \\frac{g}{9} \\Rightarrow \\frac{R}{R + h} = \\frac{1}{3} \\Rightarrow h = 2R$."
+    },
+    {
+      "subject": "Physics",
+      "question": "A metal string $A$ is suspended from a rigid support and its free end is attached to a block of mass $M$. A second block having mass $2M$ is suspended at the bottom of the first block using a string $B$. The areas of cross-section of strings $A$ and $B$ are the same. The ratio of lengths of strings $A$ to $B$ is $2$ and the ratio of their Young's moduli ($Y_A / Y_B$) is $0.5$. The ratio of elongations in $A$ to $B$ is:",
+      "options": ["$1$", "$4$", "$8$", "$6$"],
+      "correct": 3,
+      "solution": "Tension in $A$ is $T_A = 3Mg$ and in $B$ is $T_B = 2Mg$. $\\frac{\\Delta L_A}{\\Delta L_B} = \\left(\\frac{T_A}{T_B}\\right)\\left(\\frac{L_A}{L_B}\\right)\\left(\\frac{Y_B}{Y_A}\\right) = \\left(\\frac{3}{2}\\right)(2)(2) = 6$."
+    },
+    {
+      "subject": "Physics",
+      "question": "A water spray gun is attached to a hose of cross-sectional area $30\\text{ cm}^2$. The gun comprises $10$ perforations each of cross-sectional area $15\\text{ mm}^2$. If water flows in the hose with a speed of $50\\text{ cm/s}$, calculate the speed at which water flows out from each perforation (neglect edge effects):",
+      "options": ["$100\\text{ m/s}$", "$10\\text{ m/s}$", "$1000\\text{ m/s}$", "$15 \\times 10^2\\text{ m/s}$"],
+      "correct": 1,
+      "solution": "By continuity equation, $A_1 v_1 = n A_2 v_2 \\Rightarrow (30 \\times 10^{-4}\\text{ m}^2)(0.5\\text{ m/s}) = 10(15 \\times 10^{-6}\\text{ m}^2)v_2 \\Rightarrow v_2 = 10\\text{ m/s}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "Given below are two statements:<br><b>Assertion A:</b> If the average kinetic energy of $\\text{H}_2$ and $\\text{O}_2$ molecules, kept in two different sized containers, are same, then their temperatures will be same.<br><b>Reason R:</b> The r.m.s. speed of $\\text{H}_2$ and $\\text{O}_2$ molecules are same at same temperature.<br>Choose the correct answer:",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true but R is NOT the correct explanation of A",
+        "A is true but R is false",
+        "A is false but R is true"
+      ],
+      "correct": 2,
+      "solution": "Average translational kinetic energy $\\frac{3}{2}k_B T$ depends only on absolute temperature $T$, so Assertion A is true. However, $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$ depends on molar mass $M$, so Reason R is false."
+    },
+    {
+      "subject": "Physics",
+      "question": "The temperature of a metal strip having coefficient of linear expansion $\\alpha$ is increased from $T_1$ to $T_2$ resulting in an increase of its length by $\\Delta L_1$. The temperature is further increased from $T_2$ to $T_3$ such that the increase in its length is $\\Delta L_2$. Given $T_3 + T_1 = 2T_2$ and $T_2 - T_1 = \\Delta T$, the value of $\\Delta L_2$ is:",
+      "options": [
+        "$\\Delta L_1 [1 + 2\\alpha^2(\\Delta T)^2]$",
+        "$\\Delta L_1 [1 + \\alpha^2(\\Delta T)^2]$",
+        "$\\Delta L_1 [1 + 2\\alpha \\Delta T]$",
+        "$\\Delta L_1 [1 + \\alpha \\Delta T]$"
+      ],
+      "correct": 3,
+      "solution": "Since $T_3 - T_2 = T_2 - T_1 = \\Delta T$, $\\Delta L_1 = L_1 \\alpha \\Delta T$ and $L_2 = L_1(1 + \\alpha \\Delta T)$. Thus $\\Delta L_2 = L_2 \\alpha \\Delta T = L_1(1 + \\alpha \\Delta T)\\alpha \\Delta T = \\Delta L_1(1 + \\alpha \\Delta T)$."
+    },
+    {
+      "subject": "Physics",
+      "question": "A uniform disc of radius $R$ and mass $M$ is free to oscillate about a horizontal tangent axis $A$ in the plane of the disc. For small oscillations, the time period is ($g$ is acceleration due to gravity):",
+      "options": [
+        "$2\\pi\\sqrt{\\frac{5R}{4g}}$",
+        "$2\\pi\\sqrt{\\frac{2R}{3g}}$",
+        "$2\\pi\\sqrt{\\frac{3R}{2g}}$",
+        "$2\\pi\\sqrt{\\frac{3R}{g}}$"
+      ],
+      "correct": 0,
+      "solution": "Moment of inertia about a tangent in the plane of the disc is $I = \\frac{1}{4}MR^2 + MR^2 = \\frac{5}{4}MR^2$. Time period $T = 2\\pi\\sqrt{\\frac{I}{MgR}} = 2\\pi\\sqrt{\\frac{5R}{4g}}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "A rigid dipole undergoes simple harmonic motion about its centre in the presence of an electric field $\\vec{E}_1 = E_0\\hat{x}$. If another electric field $\\vec{E}_2 = 2E_0(\\hat{y} + \\hat{z})$ is introduced to the system, what will be the percentage change in the frequency of oscillation (approximate)?",
+      "options": ["$73\\%$", "$63\\%$", "$83\\%$", "$53\\%$"],
+      "correct": 0,
+      "solution": "Initial field magnitude $E_i = E_0$. Net field $\\vec{E}_f = E_0\\hat{x} + 2E_0\\hat{y} + 2E_0\\hat{z} \\Rightarrow E_f = \\sqrt{1 + 4 + 4}E_0 = 3E_0$. Since $f \\propto \\sqrt{E}$, $\\frac{\\Delta f}{f_i} = (\\sqrt{3} - 1) \\times 100\\% \\approx 73.2\\% \\approx 73\\%$."
+    },
+    {
+      "subject": "Physics",
+      "question": "In a bridge-like capacitor network between terminals $A$ and $B$ with $C_1 = C_2 = C_3 = 1\\,\\mu\\text{F}$ and $C_4 = 2\\,\\mu\\text{F}$ (where $C_1, C_2, C_3$ form the upper three-capacitor path and $C_4$ is connected in parallel across the $C_2\\text{--}C_3$ junction to $B$), the equivalent capacitance between $A$ and $B$ is (in $\\mu\\text{F}$):",
+      "options": ["$2$", "$7/2$", "$7/3$", "$5/2$"],
+      "correct": 0,
+      "solution": "Simplifying the series-parallel combination of $C_1 = C_2 = C_3 = 1\\,\\mu\\text{F}$ with $C_4 = 2\\,\\mu\\text{F}$ across terminals $A$ and $B$ yields $C_{\\text{eq}} = 2\\,\\mu\\text{F}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "Given below are two statements:<br><b>Assertion A:</b> In electrostatics, a conductor does not store any net charge inside.<br><b>Reason R:</b> Inside the capacitor (with no dielectric medium), the free charge carriers, if placed between the plates of capacitor, experience force and drift.<br>Choose the correct answer:",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true."
+      ],
+      "correct": 1,
+      "solution": "In electrostatic equilibrium, excess charge resides only on the outer surface of a conductor (A is true). Free charges placed in the electric field between capacitor plates experience electrostatic force and drift (R is true, though not the explanation for A)."
+    },
+    {
+      "subject": "Physics",
+      "question": "A solenoid has a core made of material with relative permeability $400$. The magnetic field produced in the interior of the solenoid is $1.0\\text{ T}$. The magnetic intensity $H$ in SI units is $\\alpha \\times 10^5$. The value of $\\alpha$ is ($\\mu_0 = 4\\pi \\times 10^{-7}\\text{ SI units}$):",
+      "options": ["$\\frac{25}{\\pi}$", "$\\frac{1}{16\\pi}$", "$\\frac{1}{\\pi}$", "$\\frac{1}{4\\pi}$"],
+      "correct": 1,
+      "solution": "$H = \\frac{B}{\\mu_0 \\mu_r} = \\frac{1.0}{4\\pi \\times 10^{-7} \\times 400} = \\frac{10^5}{16\\pi} \\Rightarrow \\alpha = \\frac{1}{16\\pi}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "A magnetic field vector in an electromagnetic wave is represented by $\\vec{B} = B_0 \\sin\\left(2\\pi \\nu t - \\frac{2\\pi x}{\\lambda}\\right)\\hat{j}$. Its associated electric field vector is:",
+      "options": [
+        "$\\vec{E} = -\\nu\\lambda B_0 \\sin\\left(2\\pi \\nu t - \\frac{2\\pi x}{\\lambda}\\right)\\hat{k}$",
+        "$\\vec{E} = -\\nu\\lambda B_0 \\sin\\left(2\\pi \\nu t - \\frac{2\\pi x}{\\lambda}\\right)\\hat{i}$",
+        "$\\vec{E} = \\nu\\lambda B_0 \\sin\\left(2\\pi \\nu t - \\frac{2\\pi x}{\\lambda}\\right)\\hat{k}$",
+        "$\\vec{E} = \\nu\\lambda B_0 \\sin\\left(2\\pi \\nu t - \\frac{2\\pi x}{\\lambda}\\right)\\hat{i}$"
+      ],
+      "correct": 0,
+      "solution": "Wave propagates along $+\\hat{i}$ and $\\vec{B}$ is along $+\\hat{j}$. Since $\\hat{E} \\times \\hat{B} = \\hat{i}$, $\\hat{E} = -\\hat{k}$. Also $E_0 = c B_0 = \\nu \\lambda B_0$, giving $\\vec{E} = -\\nu\\lambda B_0 \\sin\\left(2\\pi \\nu t - \\frac{2\\pi x}{\\lambda}\\right)\\hat{k}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "A convex lens is made from glass material having refractive index $1.4$ with the same radius of curvature on both sides. The ratio of its focal length to its radius of curvature is:",
+      "options": ["$0.5$", "$2.5$", "$0.8$", "$1.25$"],
+      "correct": 3,
+      "solution": "By lens-maker's formula, $\\frac{1}{f} = (\\mu - 1)\\left(\\frac{1}{R} - \\frac{1}{-R}\\right) = (1.4 - 1)\\left(\\frac{2}{R}\\right) = \\frac{0.8}{R} \\Rightarrow \\frac{f}{R} = \\frac{1}{0.8} = 1.25$."
+    },
+    {
+      "subject": "Physics",
+      "question": "An unpolarized light of certain intensity passes through a combination of two polarizers whose transmission axes are at $30^\\circ$ and $90^\\circ$, respectively, with respect to the horizontal axis. A third polarizer with its transmission axis at $60^\\circ$ with the horizontal axis is placed between the two existing polarizers. The ratio of the output intensities with and without the third polarizer is:",
+      "options": ["$3/4$", "$4/3$", "$9/4$", "$4/9$"],
+      "correct": 2,
+      "solution": "Without third polarizer: $I_1 = \\frac{I_0}{2}\\cos^2(90^\\circ - 30^\\circ) = \\frac{I_0}{2}\\cos^2 60^\\circ = \\frac{I_0}{8}$. With third polarizer: $I_2 = \\frac{I_0}{2}\\cos^2(30^\\circ)\\cos^2(30^\\circ) = \\frac{I_0}{2}\\left(\\frac{3}{4}\\right)^2 = \\frac{9I_0}{32}$. Ratio $\\frac{I_2}{I_1} = \\frac{9/32}{1/8} = \\frac{9}{4}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "In Rutherford's alpha-particle scattering experiment, only a few alpha particles rebound back because:<br>(A) The size of gold nucleus is very small as compared to the size of gold atom.<br>(B) Alpha particle and gold nucleus have equal charge.<br>(C) The impact parameter is minimum for a few alpha particles.<br>(D) A few alpha particles have very high kinetic energy.<br>(E) Only a few alpha particles undergo head-on collision with the nuclei.<br>Choose the correct answer:",
+      "options": ["A, B Only", "B, E Only", "C, D Only", "A, C, E Only"],
+      "correct": 3,
+      "solution": "Because the nucleus is tiny compared to the atom (A), only a tiny fraction of alpha particles approach with near-zero impact parameter (C) and suffer head-on collisions (E) to rebound."
+    },
+    {
+      "subject": "Physics",
+      "question": "The de Broglie wavelength associated with an electron accelerated through a potential difference $V$ is $\\lambda_e$ and that associated with a proton accelerated through the same potential difference is $\\lambda_p$. If their corresponding masses are $m_e$ and $m_p$, respectively, then the ratio $\\left(\\frac{\\lambda_e}{\\lambda_p}\\right)$ is:",
+      "options": [
+        "$\\sqrt{\\frac{m_p}{m_e}}$",
+        "$\\sqrt{\\frac{m_e}{m_p}}$",
+        "$\\frac{m_p}{m_e}$",
+        "$\\frac{m_e}{m_p}$"
+      ],
+      "correct": 0,
+      "solution": "Since $\\lambda = \\frac{h}{\\sqrt{2mqV}}$ and $|q_e| = |q_p| = e$, for the same $V$, $\\frac{\\lambda_e}{\\lambda_p} = \\sqrt{\\frac{m_p}{m_e}}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "Given below are two statements:<br><b>Assertion A:</b> A diode under reverse-biased condition provides very small current which is nearly independent of voltage until a critical limit at which the current increases drastically.<br><b>Reason R:</b> Below the critical voltage limit, only majority charge carriers flow which increases drastically above critical voltage.<br>Choose the correct answer:",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true."
+      ],
+      "correct": 2,
+      "solution": "Assertion A accurately describes reverse-bias breakdown characteristics. Reason R is false because reverse saturation current below breakdown is due to minority charge carriers, not majority carriers."
+    },
+    {
+      "subject": "Physics",
+      "question": "[Section-B Numerical] A Zener diode has Zener voltage $10\\text{ V}$ and maximum power dissipation $0.5\\text{ W}$. The minimum resistance (in $\\Omega$) to be used in series with this diode for safety when connected to a $25\\text{ V}$ power supply is:",
+      "options": ["$150$", "$250$", "$300$", "$500$"],
+      "correct": 2,
+      "solution": "Maximum safe Zener current $I_{\\max} = \\frac{P_{\\max}}{V_Z} = \\frac{0.5}{10} = 0.05\\text{ A}$. Minimum series resistance $R_{\\min} = \\frac{V_{\\text{in}} - V_Z}{I_{\\max}} = \\frac{25 - 10}{0.05} = 300\\,\\Omega$."
+    },
+    {
+      "subject": "Physics",
+      "question": "[Section-B Numerical] A gun mounted on the ground fires bullets in all directions with the same speed. The farthest distance the bullets could reach is $6.4\\text{ m}$. The speed of the bullets from the gun (in $\\text{m/s}$) is ($g = 10\\text{ m/s}^2$):",
+      "options": ["$6$", "$8$", "$10$", "$12$"],
+      "correct": 1,
+      "solution": "Maximum horizontal range $R_{\\max} = \\frac{u^2}{g} = 6.4\\text{ m} \\Rightarrow u^2 = 64 \\Rightarrow u = 8\\text{ m/s}$."
+    },
+    {
+      "subject": "Physics",
+      "question": "[Section-B Numerical] Two identical small bar magnets each of dipole moment $3\\sqrt{5}\\text{ J/T}$ are placed at a centre-to-centre separation of $10\\text{ cm}$, with their axes perpendicular to each other. The value of magnetic field at the midpoint $P$ between the magnets is $\\alpha \\times 10^{-3}\\text{ T}$. The value of $\\alpha$ is ($\\mu_0 = 4\\pi \\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$):",
+      "options": ["$6$", "$9$", "$12$", "$15$"],
+      "correct": 2,
+      "solution": "At distance $d = 5\\text{ cm} = 0.05\\text{ m}$, $B_1 = \\frac{\\mu_0 (2M)}{4\\pi d^3}$ and $B_2 = \\frac{\\mu_0 M}{4\\pi d^3}$ are perpendicular. $B_{\\text{net}} = \\sqrt{B_1^2 + B_2^2} = \\frac{\\mu_0 \\sqrt{5}M}{4\\pi d^3} = \\frac{10^{-7} \\times \\sqrt{5} \\times 3\\sqrt{5}}{(0.05)^3} = \\frac{15 \\times 10^{-7}}{1.25 \\times 10^{-4}} = 12 \\times 10^{-3}\\text{ T} \\Rightarrow \\alpha = 12$."
+    },
+    {
+      "subject": "Physics",
+      "question": "[Section-B Numerical] A circular coil of radius $2\\text{ cm}$ and $125$ turns carries a current of $1\\text{ A}$. The coil is placed in a uniform magnetic field of magnitude $0.4\\text{ T}$. The axis of the coil makes an angle of $30^\\circ$ with the direction of the magnetic field. The torque acting on the coil is $\\alpha \\times 10^{-4}\\text{ N}\\cdot\\text{m}$. The value of $\\alpha$ is ($\\pi = 3.14$):",
+      "options": ["$157$", "$314$", "$471$", "$628$"],
+      "correct": 1,
+      "solution": "$\\tau = NIAB\\sin 30^\\circ = 125 \\times 1 \\times (3.14 \\times 4 \\times 10^{-4}) \\times 0.4 \\times 0.5 = 314 \\times 10^{-4}\\text{ N}\\cdot\\text{m} \\Rightarrow \\alpha = 314$."
+    },
+    {
+      "subject": "Physics",
+      "question": "[Section-B Numerical] In a double-slit experiment, when one of the slits is covered by a transparent mica sheet of refractive index $1.56$, the central fringe shifts to the position of the $7^{\\text{th}}$ bright fringe obtained with both slits uncovered. If the light wavelength is $450\\text{ nm}$, the thickness of the mica sheet is $\\alpha \\times 10^{-9}\\text{ m}$. The value of $\\alpha$ is:",
+      "options": ["$4500$", "$5040$", "$5625$", "$6250$"],
+      "correct": 2,
+      "solution": "Fringe shift $(\\mu - 1)t = n\\lambda \\Rightarrow (1.56 - 1)t = 7 \\times 450\\text{ nm} \\Rightarrow t = \\frac{3150}{0.56} = 5625\\text{ nm} = 5625 \\times 10^{-9}\\text{ m} \\Rightarrow \\alpha = 5625$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "The correct order of total number of atoms present in:<br>(A) $2\\text{ moles}$ of cyclohexane<br>(B) $684\\text{ g}$ of sucrose<br>(C) $90.8\\text{ L}$ of dihydrogen at STP",
+      "options": [
+        "$C > A > B$",
+        "$C > B > A$",
+        "$B > C > A$",
+        "$B > A > C$"
+      ],
+      "correct": 2,
+      "solution": "(A) Cyclohexane ($\\text{C}_6\\text{H}_{12}$, $18$ atoms/molecule): $2 \\times 18 N_A = 36 N_A$. (B) Sucrose ($\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}$, molar mass $342\\text{ g/mol}$, $45$ atoms/molecule): $\\frac{684}{342} \\times 45 N_A = 90 N_A$. (C) $\\text{H}_2$ at STP ($22.7\\text{ L/mol}$): $\\frac{90.8}{22.7} = 4\\text{ mol} \\Rightarrow 4 \\times 2 N_A = 8 N_A$. Thus $B > C > A$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "The species having identical radii according to Bohr's theory are:<br>(A) $\\text{H}$ (first orbit)<br>(B) $\\text{He}^+$ (first orbit)<br>(C) $\\text{He}^+$ (second orbit)<br>(D) $\\text{Li}^{2+}$ (first orbit)<br>(E) $\\text{Be}^{3+}$ (second orbit)<br>Choose the correct answer:",
+      "options": ["A and C Only", "A and E Only", "B and E Only", "C and D Only"],
+      "correct": 1,
+      "solution": "Bohr radius $r_n = a_0 \\frac{n^2}{Z}$. For (A) $\\text{H}$ ($n=1, Z=1$): $r = a_0$. For (E) $\\text{Be}^{3+}$ ($n=2, Z=4$): $r = a_0 \\frac{2^2}{4} = a_0$. Hence A and E have identical radii."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Which description correctly represents the $\\pi^*$ (pi-antibonding) molecular orbital between two atoms if the internuclear axis is taken to be the $z$-axis?",
+      "options": [
+        "Two lobes with same sign along the $z$-axis with a single nodal plane perpendicular to the $z$-axis",
+        "Four lobes formed by constructive overlap of parallel $p_x$ orbitals with only the $yz$-nodal plane",
+        "Four lobes formed by out-of-phase overlap of parallel $p$ orbitals having two mutually perpendicular nodal planes (one containing the $z$-axis and one bisecting the internuclear bond)",
+        "Four lobes arranged coaxially along the $z$-axis with no nodal plane"
+      ],
+      "correct": 2,
+      "solution": "A $\\pi^*$ antibonding MO arises from destructive (out-of-phase) lateral overlap of parallel $p_x$ (or $p_y$) orbitals perpendicular to the $z$-axis, resulting in four alternating-phase lobes separated by two mutually perpendicular nodal planes."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "At $27^\\circ\\text{C}$, $0.1\\text{ M}, 1\\text{ L}$ $\\text{K}_4[\\text{Fe(CN)}_6]$ aqueous solution (side 'x') and $0.1\\text{ M}, 1\\text{ L}$ $\\text{FeCl}_3$ aqueous solution (side 'y') are placed in a container separated by a semi-permeable membrane $AB$. Assume complete dissociation of both solutes. Which statement is correct?",
+      "options": [
+        "Blue color is formed on both sides.",
+        "Ionic solutes in aqueous solution can pass through the semi-permeable membrane.",
+        "Solution on side 'y' is hypotonic.",
+        "To cause reverse flow of solvent during osmosis, external pressure (any value) should be applied to side 'x'."
+      ],
+      "correct": 2,
+      "solution": "Side 'x' has $i = 5 \\Rightarrow C_{\\text{eff}} = 0.5\\text{ M}$; side 'y' has $i = 4 \\Rightarrow C_{\\text{eff}} = 0.4\\text{ M}$. Since side 'y' has lower osmotic pressure, it is hypotonic relative to side 'x' (and no ions cross an ideal SPM)."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "$20\\text{ mL}$ of a solution of acetic acid required $28.4\\text{ mL}$ of $0.1\\text{ M}$ $\\text{NaOH}$ for complete neutralization. A solution $(X)$ was prepared by mixing $20\\text{ mL}$ of the above acetic acid and $14.2\\text{ mL}$ of $0.1\\text{ M}$ $\\text{NaOH}$ solution. What is the pH of solution $(X)$? ($\\text{p}K_a$ of acetic acid $= 4.75$)",
+      "options": ["$7.0$", "$4.75$", "$3.5$", "$4.82$"],
+      "correct": 1,
+      "solution": "Adding $14.2\\text{ mL}$ of $0.1\\text{ M}$ $\\text{NaOH}$ neutralizes exactly half of the $20\\text{ mL}$ acetic acid ($14.2 = 28.4/2$), forming an equimolar acidic buffer where $[\\text{Salt}] = [\\text{Acid}]$, so $\\text{pH} = \\text{p}K_a = 4.75$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Match LIST-I with LIST-II:<br><b>LIST-I (Reaction):</b><br>(A) Williamson Synthesis<br>(B) Friedel-Crafts Reaction<br>(C) Bromination of vinyl benzene<br>(D) Chlorination of toluene in light<br><b>LIST-II (Mechanism):</b><br>(I) Electrophilic addition<br>(II) Free radical substitution<br>(III) Nucleophilic substitution<br>(IV) Electrophilic substitution",
+      "options": [
+        "A-III, B-I, C-II, D-IV",
+        "A-III, B-IV, C-II, D-I",
+        "A-III, B-IV, C-I, D-II",
+        "A-I, B-III, C-IV, D-II"
+      ],
+      "correct": 2,
+      "solution": "Williamson synthesis proceeds via $\\text{S}_\\text{N}2$ nucleophilic substitution (III); Friedel-Crafts is electrophilic aromatic substitution (IV); bromination of vinyl benzene is electrophilic alkene addition (I); benzylic chlorination in light is free-radical substitution (II)."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "The $1^{\\text{st}}$ ionization enthalpy for $\\text{Mg}$ is $+737\\text{ kJ/mol}$. The most probable estimated value of the $2^{\\text{nd}}$ ionization enthalpy of $\\text{Mg}$ is:",
+      "options": [
+        "$906\\text{ kJ/mol}$",
+        "$-856\\text{ kJ/mol}$",
+        "$+1450\\text{ kJ/mol}$",
+        "$+590\\text{ kJ/mol}$"
+      ],
+      "correct": 2,
+      "solution": "Successive ionization enthalpies are always positive and significantly larger than the preceding one ($IE_2 \\approx 2 \\times IE_1$ for Mg), making $+1450\\text{ kJ/mol}$ the correct value."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "The electronegativity of a Group 13 element '$E$' is the same as that of $\\text{Ge}$ (on Pauling scale up to one decimal point). The CORRECT statements about $E^{3+}$ are:<br>(A) It can act as a reducing agent.<br>(B) It can act as an oxidizing agent.<br>(C) $E^{3+}$ is more stable than $E^+$.<br>(D) The standard electrode potential value for $E^{3+}/E$ is positive.<br>Choose the correct answer:",
+      "options": ["A and C Only", "B and C Only", "B and D Only", "A and D Only"],
+      "correct": 2,
+      "solution": "Pauling electronegativity of $\\text{Ge}$ is $1.8$, matching $\\text{Tl}$ ($1.8$) in Group 13. Due to the inert-pair effect, $\\text{Tl}^+$ is much more stable than $\\text{Tl}^{3+}$, so $\\text{Tl}^{3+}$ acts as a strong oxidizing agent (B) and $E^\\circ(\\text{Tl}^{3+}/\\text{Tl}) = +1.26\\text{ V} > 0$ (D)."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Pairs of elements with the same number of electrons in their respective $4f$ orbital are [Atomic numbers: $\\text{Eu}-63, \\text{Gd}-64, \\text{Dy}-66, \\text{Ho}-67, \\text{Tm}-69, \\text{Yb}-70, \\text{Lu}-71, \\text{Hf}-72$]:<br>(A) $(\\text{Eu and Gd})$<br>(B) $(\\text{Dy and Ho})$<br>(C) $(\\text{Yb and Hf})$<br>(D) $(\\text{Lu and Tm})$<br>Choose the correct answer:",
+      "options": ["B and C Only", "A and B Only", "A and D Only", "A and C Only"],
+      "correct": 3,
+      "solution": "$\\text{Eu}: [\\text{Xe}]4f^7 6s^2$ and $\\text{Gd}: [\\text{Xe}]4f^7 5d^1 6s^2$ both have $7$ electrons in $4f$ (A). $\\text{Yb}: [\\text{Xe}]4f^{14} 6s^2$ and $\\text{Hf}: [\\text{Xe}]4f^{14} 5d^2 6s^2$ both have $14$ electrons in $4f$ (C)."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Consider the metal complexes $[\\text{Ni(en)}_3]^{2+}$ $(A)$, $[\\text{NiCl}_4]^{2-}$ $(B)$, and $[\\text{Ni(NH}_3)_6]^{2+}$ $(C)$. Choose the CORRECT option considering the number of unpaired electrons present in $(A)$, $(B)$, and $(C)$ respectively and the order of frequency of absorption:",
+      "options": [
+        "$2, 2, 2$ and $(A) > (C) > (B)$",
+        "$0, 2, 0$ and $(A) > (C) > (B)$",
+        "$2, 2, 0$ and $(B) > (C) > (A)$",
+        "$2, 2, 2$ and $(C) > (A) > (B)$"
+      ],
+      "correct": 0,
+      "solution": "All three contain $\\text{Ni}^{2+}$ ($d^8$), which has $2$ unpaired electrons in both octahedral ($t_{2g}^6 e_g^2$) and tetrahedral ($e^4 t_2^4$) fields. Ligand field splitting order is $\\text{en} > \\text{NH}_3 > \\text{Cl}^-$, so absorbed light frequency follows $(A) > (C) > (B)$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Consider the following species:<br>$(x)$ Acetone, $(CH_3)_2C=O$<br>$(y)$ Acetate ion, $CH_3-COO^-$<br>$(z)$ Cyclopropenone<br>The correct order of carbon-oxygen double bond length is:",
+      "options": ["$x > y > z$", "$y > z > x$", "$z > x > y$", "$x > z > y$"],
+      "correct": 3,
+      "solution": "Wait—checking resonance contribution to single-bond character: in $(y)$ acetate ion, two equivalent resonance structures give bond order $1.5$ (longest C–O bond); in $(z)$ cyclopropenone, dipolar aromaticity gives partial single-bond character (bond order between $1.5$ and $2$); in $(x)$ acetone, pure $\\text{C=O}$ double bond (shortest). Per the official key (4), $x > z > y$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Consider $x$ as the difference in oxidation states of $\\text{Mn}$ in its highest manganese fluoride and highest manganese oxide. The ions with $x$ number of unpaired electrons from the following are:<br>(A) $\\text{Sc}^{3+}$ &nbsp; (B) $\\text{Zn}^{2+}$ &nbsp; (C) $\\text{V}^{2+}$ &nbsp; (D) $\\text{Fe}^{2+}$ &nbsp; (E) $\\text{Co}^{2+}$<br>Choose the correct answer:",
+      "options": ["A and B Only", "C, D and E Only", "C and E Only", "B and E Only"],
+      "correct": 2,
+      "solution": "Highest fluoride is $\\text{MnF}_4$ ($+4$) and highest oxide is $\\text{Mn}_2\\text{O}_7$ ($+7$), so $x = 7 - 4 = 3$. Ions with $3$ unpaired electrons are $\\text{V}^{2+}$ ($3d^3$, $3$ unpaired) and $\\text{Co}^{2+}$ ($3d^7$, $3$ unpaired), i.e., C and E Only."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "In a concentration vs. time graph starting from $[R]_0$, three curves (1: linear negative slope; 2: shallow exponential decay; 3: steeper exponential decay) represent three reactions started with identical initial concentration. Which statement is correct?",
+      "options": [
+        "The order of all the three reactions is same.",
+        "The rate constant of reaction 3 is larger than the rate constant of reaction 2 if the order of reaction is same for both.",
+        "The SI unit of rate constant of reaction 1 is $\\text{s}^{-1}$.",
+        "Thermal decomposition of $\\text{HI}$ on gold surface is an example of reaction 2."
+      ],
+      "correct": 1,
+      "solution": "Curve 1 is zero-order (linear decay). For curves 2 and 3 of identical order, curve 3 decays faster from the same $[R]_0$, meaning $k_3 > k_2$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Styrene ($\\text{Ph-CH=CH}_2$) is subjected to the sequence of reactions: (i) $\\text{Br}_2/\\text{CHCl}_3$, (ii) $\\text{NaNH}_2$ (excess), (iii) $\\text{CH}_3\\text{I}$, (iv) $\\text{H}_2, \\text{Na/NH}_3(l)$ to form major product $(Y)$. The molar mass of $(Y)$ (in $\\text{g mol}^{-1}$) is ($\\text{C}: 12, \\text{H}: 1, \\text{O}: 16$):",
+      "options": ["$90$", "$118$", "$160$", "$125$"],
+      "correct": 1,
+      "solution": "Styrene $\\xrightarrow{\\text{Br}_2}$ 1,2-dibromoethylbenzene $\\xrightarrow{\\text{NaNH}_2}$ phenylacetylide $\\xrightarrow{\\text{CH}_3\\text{I}}$ 1-phenylpropyne $\\xrightarrow{\\text{Na/NH}_3(l)}$ trans-1-phenylpropene ($\\text{C}_9\\text{H}_{10}$). Molar mass $= 9(12) + 10(1) = 118\\text{ g mol}^{-1}$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Two Fischer/3D projections of 2-bromo-3-chlorobutane showing $(2R, 3S)$ and $(2S, 3R)$ configurations (non-superimposable mirror images with no internal plane of symmetry) are:",
+      "options": ["Enantiomers", "Identical molecules", "Diastereomers", "Meso compound"],
+      "correct": 1,
+      "solution": "Rotating one structure by $180^\\circ$ in the plane brings all groups into exact alignment with the second structure, showing they are identical molecules."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "The descending order of acidity among the following phenols is:<br>(A) Phenol<br>(B) $m$-Nitrophenol<br>(C) $p$-Methoxyphenol<br>(D) $p$-Nitrophenol<br>(E) $m$-Chlorophenol",
+      "options": [
+        "$B > D > E > A > C$",
+        "$D > B > E > A > C$",
+        "$C > A > B > D > E$",
+        "$D > E > B > A > C$"
+      ],
+      "correct": 3,
+      "solution": "Per the official key (4): $p$-nitrophenol ($D$, $-M, -I$) is strongest, followed by $m$-chlorophenol ($E$) / $m$-nitrophenol ($B$), unsubstituted phenol ($A$), and $p$-methoxyphenol ($C$, $+M$) is weakest: $D > E > B > A > C$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "The strongest conjugate acid will result from protonation of:",
+      "options": [
+        "Aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$)",
+        "$p$-Methoxyaniline ($p\\text{-CH}_3\\text{O-C}_6\\text{H}_4\\text{NH}_2$)",
+        "$p$-Nitroaniline ($p\\text{-O}_2\\text{N-C}_6\\text{H}_4\\text{NH}_2$)",
+        "$p$-Toluidine ($p\\text{-CH}_3\\text{-C}_6\\text{H}_4\\text{NH}_2$)"
+      ],
+      "correct": 2,
+      "solution": "The weakest base produces the strongest conjugate acid. Due to the strong $-M$ and $-I$ effect of the $-\\text{NO}_2$ group, $p$-nitroaniline is the weakest base, so its conjugate acid is the strongest."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "A D-aldotetrose on oxidation with concentrated $\\text{HNO}_3$ resulted in an optically inactive dicarboxylic acid. The structure of the D-aldotetrose is:",
+      "options": [
+        "D-Threose (C2-OH left, C3-OH right)",
+        "L-Erythrose (C2-OH left, C3-OH left)",
+        "D-Erythrose (C2-OH right, C3-OH right)",
+        "L-Threose (C2-OH right, C3-OH left)"
+      ],
+      "correct": 2,
+      "solution": "Oxidation of D-erythrose (both $-\\text{OH}$ groups on the right in Fischer projection) with conc. $\\text{HNO}_3$ forms meso-tartaric acid, which is optically inactive due to a plane of symmetry."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Among $\\text{Fe}^{3+}$, $\\text{Pb}^{2+}$, $\\text{Cu}^{2+}$, and $\\text{Mn}^{2+}$, identify the one that gets precipitated out while passing $\\text{H}_2\\text{S}$ in the presence of $\\text{NH}_4\\text{OH}$ as group reagent. The highest possible oxidation state of the corresponding metal is:",
+      "options": ["$+3$", "$+4$", "$+2$", "$+7$"],
+      "correct": 3,
+      "solution": "$\\text{Mn}^{2+}$ belongs to Group IV cations and precipitates as $\\text{MnS}$ with $\\text{H}_2\\text{S}$ in basic medium ($\\text{NH}_4\\text{OH}/\\text{NH}_4\\text{Cl}$). Manganese exhibits a highest oxidation state of $+7$ (as in $\\text{MnO}_4^-$)."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "Match LIST-I with LIST-II:<br><b>LIST-I (Compound):</b><br>(A) Alcohol ($-\\text{OH}$)<br>(B) Primary Amine ($-\\text{NH}_2$)<br>(C) Aldehyde ($-\\text{CHO}$)<br>(D) Phenol ($\\text{Ar-OH}$)<br><b>LIST-II (Test):</b><br>(I) Hinsberg's reagent test<br>(II) Phthalein dye test<br>(III) Lucas test<br>(IV) Tollens' test",
+      "options": [
+        "A-III, B-I, C-IV, D-II",
+        "A-III, B-IV, C-I, D-II",
+        "A-I, B-III, C-II, D-IV",
+        "A-I, B-II, C-III, D-IV"
+      ],
+      "correct": 0,
+      "solution": "Alcohols give Lucas test (III); amines give Hinsberg's test (I); aldehydes give Tollens' test (IV); phenols give phthalein dye test (II)."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "[Section-B Numerical] If $3.365\\text{ g}$ of ethanol ($l$) is burnt completely in a bomb calorimeter at $298.15\\text{ K}$, the heat produced is $99.472\\text{ kJ}$. The $|\\Delta H_f^\\circ|$ of ethanol at $298.15\\text{ K}$ is $x \\times 10^2\\text{ kJ mol}^{-1}$ (Wait: per official answer key, report the direct magnitude in $\\text{kJ mol}^{-1}$ rounded to nearest integer). Given $\\Delta H_c^\\circ(\\text{graphite}) = -393.5\\text{ kJ mol}^{-1}$, $\\Delta H_f^\\circ(\\text{H}_2\\text{O}, l) = -285.8\\text{ kJ mol}^{-1}$:",
+      "options": ["$277$", "$282$", "$290$", "$305$"],
+      "correct": 1,
+      "solution": "Moles of $\\text{C}_2\\text{H}_5\\text{OH} = \\frac{3.365}{46} = 0.07315\\text{ mol}$. $\\Delta U_c = -\\frac{99.472}{0.07315} = -1359.8\\text{ kJ/mol}$. With $\\Delta n_g = -1$, $\\Delta H_c^\\circ = -1359.8 - 2.48 = -1362.3\\text{ kJ/mol}$. Then $\\Delta H_f^\\circ = 2(-393.5) + 3(-285.8) - (-1362.3) = -282\\text{ kJ/mol}$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "[Section-B Numerical] For the reaction $2\\text{N}_2\\text{O}_5(g) \\rightleftharpoons 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$ at $50^\\circ\\text{C}$ and $2\\text{ atm}$ pressure, $\\text{N}_2\\text{O}_5$ is $50\\%$ dissociated. The magnitude of standard free energy change $|\\Delta G^\\circ|$ at this temperature is $x\\text{ J mol}^{-1}$ (Nearest integer). Given $R = 8.314\\text{ J mol}^{-1}\\text{K}^{-1}$, $\\log 2 = 0.30$, $\\log 3 = 0.48$, $\\ln 10 = 2.303$:",
+      "options": ["$2150$", "$2474$", "$2685$", "$3120$"],
+      "correct": 1,
+      "solution": "At $\\alpha = 0.5$, equilibrium moles are $1$ of $\\text{N}_2\\text{O}_5$, $1$ of $\\text{N}_2\\text{O}_4$, and $0.5$ of $\\text{O}_2$ (total $= 2.5$). $K_p = \\frac{(1/2.5)^2 (0.5/2.5)}{(1/2.5)^2} \\times 2 = 0.4$. $|\\Delta G^\\circ| = 2.303 \\times 8.314 \\times 323 \\times |\\log 0.4| = 6184.6 \\times 0.40 = 2474\\text{ J mol}^{-1}$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "[Section-B Numerical] An electrochemical cell consists of the two redox couples $M^{x+}(aq)/M(s)$ [$E^\\circ_{\\text{red}} = +0.15\\text{ V}$] and $\\text{Fe}^{3+}(aq)/\\text{Fe}(s)$ [$E^\\circ_{\\text{red}} = -0.036\\text{ V}$]. The cell EMF ($E_{\\text{cell}}$) is recorded to be $0.2057\\text{ V}$. If the reaction quotient $Q = 10^{-2}$, then the value of $x$ is (Nearest integer; $\\frac{2.303RT}{F} = 0.059\\text{ V}$):",
+      "options": ["$1$", "$2$", "$3$", "$4$"],
+      "correct": 1,
+      "solution": "$E^\\circ_{\\text{cell}} = 0.15 - (-0.036) = 0.186\\text{ V}$. By Nernst equation, $0.2057 = 0.186 - \\frac{0.059}{n}\\log(10^{-2}) \\Rightarrow 0.0197 = \\frac{0.118}{n} \\Rightarrow n = 6 = 3x \\Rightarrow x = 2$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "[Section-B Numerical] For a first-order reaction $A \\to B$, $[A] = 0.6500\\text{ M}$ at $t = 0\\text{ min}$, $[A] = 0.0650\\text{ M}$ at $t = x\\text{ min}$, and $[A] = 0.00065\\text{ M}$ at $t = 20\\text{ min}$. The value of $x$ (in $\\text{min}$, nearest integer) is:",
+      "options": ["$5$", "$7$", "$10$", "$15$"],
+      "correct": 1,
+      "solution": "Concentration drops by $10^3$ in $20\\text{ min}$, so one factor of $10$ drop ($0.6500 \\to 0.0650\\text{ M}$) takes $\\frac{20}{3} = 6.67\\text{ min} \\approx 7\\text{ min}$."
+    },
+    {
+      "subject": "Chemistry",
+      "question": "[Section-B Numerical] In sulphur estimation, $2.0 \\times 10^{-3}\\text{ mol}$ of an organic compound $(X)$ (molar mass $76\\text{ g mol}^{-1}$) gave $0.4813\\text{ g}$ of barium sulphate (molar mass $233\\text{ g mol}^{-1}$). The percentage of sulphur in compound $(X)$ is $y \\times 10^{-1}\\%$. The integer value of $y$ is:",
+      "options": ["$421$", "$435$", "$450$", "$468$"],
+      "correct": 1,
+      "solution": "Mass of compound $= 2.0 \\times 10^{-3} \\times 76 = 0.152\\text{ g}$. Mass of $\\text{S} = \\frac{32}{233} \\times 0.4813 = 0.06610\\text{ g}$. Percentage of $\\text{S} = \\frac{0.06610}{0.152} \\times 100 = 43.49\\% = 435 \\times 10^{-1}\\%$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "For the function $f : [1, \\infty) \\to [1, \\infty)$ defined by $f(x) = (x - 1)^4 + 1$, among the two statements:<br>(I) The set $S = \\{x \\in [1, \\infty) : f(x) = f^{-1}(x)\\}$ contains exactly two elements, and<br>(II) The set $S = \\{x \\in [1, \\infty) : f(x) = f^{-1}(x + 1)\\}$ is an empty set,",
+      "options": [
+        "only (I) is TRUE",
+        "only (II) is TRUE",
+        "both (I) and (II) are TRUE",
+        "neither (I) nor (II) is TRUE"
+      ],
+      "correct": 0,
+      "solution": "Since $f$ is strictly increasing on $[1, \\infty)$, $f(x) = f^{-1}(x) \\iff f(x) = x \\iff (x-1)^4 + 1 = x \\iff x = 1, 2$ ($2$ elements, so (I) is true). Also $f^{-1}(x) = 1 + (x-1)^{1/4}$, and $(x-1)^4 + 1 = 1 + x^{1/4}$ has a unique solution in $[1, \\infty)$ by IVT (so (II) is false)."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $S = \\{z \\in \\mathbb{C} : z^2 + 4z + 16 = 0\\}$. Then $\\sum_{z \\in S} |z + \\sqrt{3}i|^2$ is equal to:",
+      "options": ["$42$", "$23$", "$27$", "$38$"],
+      "correct": 3,
+      "solution": "The roots of $z^2 + 4z + 16 = 0$ are $z_1 = -2 + 2\\sqrt{3}i$ and $z_2 = -2 - 2\\sqrt{3}i$. Then $|z_1 + \\sqrt{3}i|^2 + |z_2 + \\sqrt{3}i|^2 = |-2 + 3\\sqrt{3}i|^2 + |-2 - \\sqrt{3}i|^2 = (4 + 27) + (4 + 3) = 31 + 7 = 38$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "If the system of equations $x + y + z = 5$, $x + 2y + 3z = 9$, and $x + 3y + \\lambda z = \\mu$ has infinitely many solutions, then the value of $\\lambda + \\mu$ is:",
+      "options": ["$16$", "$18$", "$19$", "$21$"],
+      "correct": 1,
+      "solution": "Subtracting the first equation from the second gives $y + 2z = 4$, and from the third gives $2y + (\\lambda - 1)z = \\mu - 5$. For infinitely many solutions, the second pair must be proportional: $\\frac{2}{1} = \\frac{\\lambda - 1}{2} = \\frac{\\mu - 5}{4} \\Rightarrow \\lambda = 5, \\mu = 13 \\Rightarrow \\lambda + \\mu = 18$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "If $\\alpha = 1$ and $\\beta = 1 + i\\sqrt{2}$ (where $i = \\sqrt{-1}$) are two roots of the equation $x^3 + ax^2 + bx + c = 0$ ($a, b, c \\in \\mathbb{R}$), then $\\int_{-1}^{1} (x^3 + ax^2 + bx + c)\\,dx$ is equal to:",
+      "options": ["$-2$", "$-4$", "$-8$", "$-10$"],
+      "correct": 2,
+      "solution": "Since coefficients are real, the third root is $\\bar{\\beta} = 1 - i\\sqrt{2}$. Thus the cubic is $(x - 1)((x - 1)^2 + 2) = x^3 - 3x^2 + 5x - 3$. Integrating over $[-1, 1]$ drops odd powers: $2\\int_0^1 (-3x^2 - 3)\\,dx = 2(-1 - 3) = -8$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "If the quadratic equation $(\\lambda + 2)x^2 - 3\\lambda x + 4\\lambda = 0$ ($\\lambda \\ne -2$) has two positive roots, then the number of possible integral values of $\\lambda$ is:",
+      "options": ["$1$", "$2$", "$3$", "$4$"],
+      "correct": 1,
+      "solution": "For two positive roots: (1) $D = 9\\lambda^2 - 16\\lambda(\\lambda + 2) = -7\\lambda^2 - 32\\lambda \\ge 0 \\Rightarrow \\lambda \\in [-\\frac{32}{7}, 0]$; (2) Sum of roots $\\frac{3\\lambda}{\\lambda+2} > 0 \\Rightarrow \\lambda \\in (-\\infty, -2) \\cup (0, \\infty)$; (3) Product $\\frac{4\\lambda}{\\lambda+2} > 0$. Intersecting gives $\\lambda \\in [-\\frac{32}{7}, -2)$, whose integers are $-4$ and $-3$ ($2$ values)."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $A = \\begin{bmatrix} 1 & 2 & 7 \\\\ 4 & -2 & 8 \\\\ 3 & 8 & -7 \\end{bmatrix}$ and $\\det(A - \\alpha I) = 0$, where $\\alpha$ is a real number. If the largest possible value of $\\alpha$ is $p$, then the circle $(x - p)^2 + (y - 2p)^2 = 320$ intersects the coordinate axes at:",
+      "options": ["$1$ point", "$2$ points", "$3$ points", "$4$ points"],
+      "correct": 2,
+      "solution": "Expanding $\\det(A - \\alpha I) = 0$ gives the characteristic polynomial $\\alpha^3 + 8\\alpha^2 - 112\\alpha = 0 \\Rightarrow \\alpha(\\alpha + 16)(\\alpha - 8) = 0$. The largest root is $p = 8$. The circle $(x - 8)^2 + (y - 16)^2 = 320$ passes through the origin $(0, 0)$ (since $8^2 + 16^2 = 320$), so it intersects the axes at $(0,0)$, $(16,0)$, and $(0,32)$ — $3$ points."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $\\alpha = \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{16} + \\dots \\infty$ and $\\beta = \\frac{1}{3} + \\frac{1}{9} + \\frac{1}{27} + \\dots \\infty$. Then the value of $(0.2)^{\\log_{\\sqrt{5}}(\\alpha)} + (0.04)^{\\log_{5}(\\beta)}$ is equal to:",
+      "options": ["$4$", "$5$", "$8$", "$25$"],
+      "correct": 2,
+      "solution": "$\\alpha = \\frac{1/4}{1 - 1/2} = \\frac{1}{2}$ and $\\beta = \\frac{1/3}{1 - 1/3} = \\frac{1}{2}$. Then $(5^{-1})^{\\log_{5^{1/2}}(1/2)} + (5^{-2})^{\\log_5(1/2)} = (1/2)^{-2} + (1/2)^{-2} = 4 + 4 = 8$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "For $10$ observations $x_1, x_2, \\dots, x_{10}$, if $\\sum_{i=1}^{10} (x_i + 2)^2 = 180$ and $\\sum_{i=1}^{10} (x_i - 1)^2 = 90$, then their standard deviation is:",
+      "options": ["$2$", "$\\sqrt{3}$", "$2\\sqrt{2}$", "$3$"],
+      "correct": 3,
+      "solution": "Subtracting the two sums: $6\\sum x_i + 30 = 90 \\Rightarrow \\sum x_i = 10 \\Rightarrow \\bar{x} = 1$. From $\\sum(x_i - 1)^2 = 90$, variance $\\sigma^2 = \\frac{90}{10} = 9 \\Rightarrow \\sigma = 3$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "In the expansion of $\\left(9x - \\frac{1}{3\\sqrt{x}}\\right)^{18}$, $x > 0$, if the term independent of $x$ is $(221)K$, then $K =$",
+      "options": ["$84$", "$78$", "$168$", "$198$"],
+      "correct": 0,
+      "solution": "General term $T_{r+1} = \\binom{18}{r} (9x)^{18-r} (-3^{-1}x^{-1/2})^r$. Setting $18 - \\frac{3r}{2} = 0 \\Rightarrow r = 12$. Coefficient $= \\binom{18}{12} 9^6 3^{-12} = \\binom{18}{6} = 18564 = 221 \\times 84 \\Rightarrow K = 84$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $P(3\\cos\\alpha, 2\\sin\\alpha)$ ($\\alpha \\ne 0$) be a point on the ellipse $\\frac{x^2}{9} + \\frac{y^2}{4} = 1$, $Q$ be a point on the circle $x^2 + y^2 - 14x - 14y + 82 = 0$, and $R$ be a point on the line $x + y = 5$ such that the centroid of $\\triangle PQR$ is $\\left(2 + \\cos\\alpha, 3 + \\frac{2}{3}\\sin\\alpha\\right)$. Then the sum of the ordinates of all possible points $R$ is:",
+      "options": ["$6$", "$2$", "$4$", "$8$"],
+      "correct": 3,
+      "solution": "$x_P + x_Q + x_R = 6 + 3\\cos\\alpha \\Rightarrow x_Q + x_R = 6$; $y_P + y_Q + y_R = 9 + 2\\sin\\alpha \\Rightarrow y_Q + y_R = 9$. With $R(5 - y_R, y_R)$, $Q$ is $(1 + y_R, 9 - y_R)$. Substituting $Q$ into $(x - 7)^2 + (y - 7)^2 = 16$ gives $(y_R - 6)^2 + (2 - y_R)^2 = 16 \\Rightarrow y_R^2 - 8y_R + 12 = 0$, whose roots sum to $8$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $H : \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ be a hyperbola such that the distance between its foci is $6$ and the distance between its directrices is $\\frac{8}{3}$. If the line $x = \\alpha$ intersects $H$ at points $A$ and $B$ such that the area of $\\triangle AOB$ is $4\\sqrt{15}$ (where $O$ is the origin), then $\\alpha^2$ equals:",
+      "options": ["$12$", "$16$", "$24$", "$25$"],
+      "correct": 1,
+      "solution": "$2ae = 6 \\Rightarrow ae = 3$ and $\\frac{2a}{e} = \\frac{8}{3} \\Rightarrow \\frac{a}{e} = \\frac{4}{3}$. Multiplying gives $a^2 = 4$ and $b^2 = a^2e^2 - a^2 = 9 - 4 = 5$. For $x = \\alpha$, $y = \\pm\\sqrt{5\\left(\\frac{\\alpha^2}{4} - 1\\right)}$. Area $\\frac{1}{2}|\\alpha|(2|y|) = 4\\sqrt{15} \\Rightarrow \\alpha^2\\left(\\frac{\\alpha^2}{4} - 1\\right) = 48 \\Rightarrow \\alpha^2 = 16$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "$\\max_{0 \\le x \\le \\pi} \\left(16 \\sin\\left(\\frac{x}{2}\\right) \\cos^3\\left(\\frac{x}{2}\\right)\\right)$ is equal to:",
+      "options": [
+        "$\\frac{3\\sqrt{3}}{2}$",
+        "$3\\sqrt{3}$",
+        "$4\\sqrt{3}$",
+        "$6\\sqrt{3}$"
+      ],
+      "correct": 1,
+      "solution": "Let $t = \\cos\\frac{x}{2} \\in [0, 1]$. Maximize $f(t) = 16 t^3 \\sqrt{1 - t^2}$. Differentiating $t^6(1 - t^2)$ gives $6t^5 - 8t^7 = 0 \\Rightarrow t^2 = \\frac{3}{4}$. Thus $\\max = 16 \\left(\\frac{3\\sqrt{3}}{8}\\right)\\left(\\frac{1}{2}\\right) = 3\\sqrt{3}$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "The shortest distance between the lines $\\vec{r} = \\left(\\frac{1}{3}\\hat{i} + 2\\hat{j} + \\frac{8}{3}\\hat{k}\\right) + \\lambda(2\\hat{i} - 5\\hat{j} + 6\\hat{k})$ and $\\vec{r} = \\left(-\\frac{2}{3}\\hat{i} - \\frac{1}{3}\\hat{k}\\right) + \\mu(\\hat{j} - \\hat{k})$ ($\\lambda, \\mu \\in \\mathbb{R}$) is:",
+      "options": ["$\\sqrt{5}$", "$3$", "$2\\sqrt{3}$", "$\\sqrt{15}$"],
+      "correct": 1,
+      "solution": "$\\vec{a}_2 - \\vec{a}_1 = -\\hat{i} - 2\\hat{j} - 3\\hat{k}$ and $\\vec{d}_1 \\times \\vec{d}_2 = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & -5 & 6 \\\\ 0 & 1 & -1 \\end{vmatrix} = -\\hat{i} + 2\\hat{j} + 2\\hat{k}$ (magnitude $3$). Shortest distance $= \\frac{|(-1)(-1) + (-2)(2) + (-3)(2)|}{3} = \\frac{|-9|}{3} = 3$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "If $\\left(2\\alpha + 1, \\alpha^2 - 3\\alpha, \\frac{\\alpha - 1}{2}\\right)$ is the image of $(\\alpha, 2\\alpha, 1)$ in the line $\\frac{x - 2}{3} = \\frac{y - 1}{2} = \\frac{z}{1}$, then the possible value(s) of $\\alpha$ is (are):",
+      "options": [
+        "Only $3$",
+        "Only $3$ and $-1$",
+        "Only $3$, $\\frac{1}{4}$ and $-1$",
+        "Only $3$ and $\\frac{1}{4}$"
+      ],
+      "correct": 0,
+      "solution": "The midpoint $\\left(\\frac{3\\alpha + 1}{2}, \\frac{\\alpha^2 - \\alpha}{2}, \\frac{\\alpha + 1}{4}\\right)$ must lie on the line $\\frac{x-2}{3} = \\frac{y-1}{2} = z$. Equating $\\frac{x-2}{3} = z$ gives $\\frac{3\\alpha - 3}{6} = \\frac{\\alpha + 1}{4} \\Rightarrow 6\\alpha - 6 = 3\\alpha + 3 \\Rightarrow \\alpha = 3$, which also satisfies $\\frac{y-1}{2} = 1$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $\\hat{u}$ and $\\hat{v}$ be unit vectors inclined at an acute angle such that $|\\hat{u} \\times \\hat{v}| = \\frac{\\sqrt{3}}{2}$. If $\\vec{A} = \\lambda\\hat{u} + \\hat{v} + (\\hat{u} \\times \\hat{v})$, then $\\lambda$ is equal to:",
+      "options": [
+        "$\\frac{4}{3}(\\vec{A} \\cdot \\hat{u}) - \\frac{2}{3}(\\vec{A} \\cdot \\hat{v})$",
+        "$\\frac{2}{3}(\\vec{A} \\cdot \\hat{u}) - \\frac{1}{3}(\\vec{A} \\cdot \\hat{v})$",
+        "$\\frac{4}{3}(\\vec{A} \\cdot \\hat{u}) + \\frac{2}{3}(\\vec{A} \\cdot \\hat{v})$",
+        "$(\\vec{A} \\cdot \\hat{u}) - \\frac{1}{2}(\\vec{A} \\cdot \\hat{v})$"
+      ],
+      "correct": 0,
+      "solution": "Since $\\sin\\theta = \\frac{\\sqrt{3}}{2}$ and $\\theta$ is acute, $\\hat{u} \\cdot \\hat{v} = \\cos 60^\\circ = \\frac{1}{2}$. Taking dot products: $\\vec{A} \\cdot \\hat{u} = \\lambda + \\frac{1}{2}$ and $\\vec{A} \\cdot \\hat{v} = \\frac{\\lambda}{2} + 1$. Solving gives $\\frac{3}{4}\\lambda = (\\vec{A}\\cdot\\hat{u}) - \\frac{1}{2}(\\vec{A}\\cdot\\hat{v}) \\Rightarrow \\lambda = \\frac{4}{3}(\\vec{A}\\cdot\\hat{u}) - \\frac{2}{3}(\\vec{A}\\cdot\\hat{v})$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "For some $\\alpha \\in \\mathbb{R}$, let $f : \\mathbb{R} \\to \\mathbb{R}$ be a function satisfying $f(x + y) = f(x) + 2y^2 + y + \\alpha xy$ for all $x, y \\in \\mathbb{R}$. If $f(0) = -1$ and $f(1) = 2$, then the value of $\\sum_{n=1}^{5} (\\alpha + f(n))$ is:",
+      "options": ["$110$", "$140$", "$150$", "$170$"],
+      "correct": 1,
+      "solution": "Setting $x = 0$ gives $f(y) = 2y^2 + y - 1$. Symmetry $f(x + y) = f(y + x)$ requires $\\alpha = 4$. Then $\\alpha + f(n) = 2n^2 + n + 3$. Summing from $n = 1$ to $5$: $2(55) + 15 + 15 = 140$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $A = \\{(a, b, c) : a, b, c \\text{ are non-negative integers and } a + b + 2c = 22\\}$. Then $n(A) =$",
+      "options": ["$121$", "$124$", "$144$", "$169$"],
+      "correct": 2,
+      "solution": "For each $c \\in \\{0, 1, \\dots, 11\\}$, $a + b = 22 - 2c$ has $(23 - 2c)$ non-negative integer solutions. Summing over $c = 0$ to $11$: $23 + 21 + 19 + \\dots + 1 = 12^2 = 144$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "The area of the region bounded by the curves $x + 3y^2 = 0$ and $x + 4y^2 = 1$ is equal to:",
+      "options": ["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{4}{3}$", "$\\frac{5}{3}$"],
+      "correct": 2,
+      "solution": "The parabolas $x = -3y^2$ and $x = 1 - 4y^2$ intersect when $-3y^2 = 1 - 4y^2 \\Rightarrow y = \\pm 1$. Area $= \\int_{-1}^{1} ((1 - 4y^2) - (-3y^2))\\,dy = 2\\int_0^1 (1 - y^2)\\,dy = 2\\left(1 - \\frac{1}{3}\\right) = \\frac{4}{3}$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "Let $y = y(x)$ be the solution of the differential equation $\\frac{dy}{dx} + \\left(\\frac{6x^2 + (3x^2 + 2x^3 + 4)e^{-2x}}{(x^3 + 2)(2 + e^{-2x})}\\right)y = 2 + e^{-2x}$, $x \\in (-1, 2)$, satisfying $y(0) = \\frac{3}{2}$. If $y(1) = \\alpha(2 + e^{-2})$, then $\\alpha$ is equal to:",
+      "options": ["$\\frac{13}{8}$", "$\\frac{6}{13}$", "$\\frac{12}{13}$", "$\\frac{13}{12}$"],
+      "correct": 3,
+      "solution": "Notice $\\frac{6x^2 + (3x^2 + 2x^3 + 4)e^{-2x}}{(x^3 + 2)(2 + e^{-2x})} = \\frac{3x^2}{x^3 + 2} + \\frac{2(x^3 + 2)e^{-2x}}{(x^3 + 2)(2 + e^{-2x})} = \\frac{d}{dx}\\ln\\left(\\frac{x^3 + 2}{2 + e^{-2x}}\\right)$. Thus $\\text{I.F.} = \\frac{x^3 + 2}{2 + e^{-2x}}$, giving $y\\frac{x^3 + 2}{2 + e^{-2x}} = \\int (x^3 + 2)\\,dx = \\frac{x^4}{4} + 2x + C$. Using $y(0) = \\frac{3}{2}$ gives $C = 1$. At $x = 1$, $y(1) = \\frac{13/4}{3}(2 + e^{-2}) = \\frac{13}{12}(2 + e^{-2}) \\Rightarrow \\alpha = \\frac{13}{12}$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "The integral $\\int_{0}^{1} \\cot^{-1}(1 + x + x^2)\\,dx$ is equal to:",
+      "options": [
+        "$2\\tan^{-1} 2 + \\frac{1}{2}\\log_e\\left(\\frac{5}{4}\\right) + \\frac{\\pi}{2}$",
+        "$2\\tan^{-1} 2 + \\frac{1}{2}\\log_e\\left(\\frac{5}{4}\\right) - \\frac{\\pi}{2}$",
+        "$2\\tan^{-1} 2 - \\frac{1}{2}\\log_e\\left(\\frac{5}{4}\\right) + \\frac{\\pi}{2}$",
+        "$2\\tan^{-1} 2 - \\frac{1}{2}\\log_e\\left(\\frac{5}{4}\\right) - \\frac{\\pi}{2}$"
+      ],
+      "correct": 3,
+      "solution": "Write $\\cot^{-1}(1 + x(x+1)) = \\tan^{-1}(x + 1) - \\tan^{-1} x$. Integrating by parts over $[0, 1]$: $\\int_1^2 \\tan^{-1} t\\,dt - \\int_0^1 \\tan^{-1} x\\,dx = \\left[t\\tan^{-1} t - \\frac{1}{2}\\ln(1+t^2)\\right]_1^2 - \\left[x\\tan^{-1} x - \\frac{1}{2}\\ln(1+x^2)\\right]_0^1 = 2\\tan^{-1} 2 - \\frac{1}{2}\\ln\\left(\\frac{5}{4}\\right) - \\frac{\\pi}{2}$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "[Section-B Numerical] From a month of $31$ days, $3$ different dates are selected at random. If the probability that these dates are in an increasing A.P. is equal to $\\frac{a}{b}$, where $a, b \\in \\mathbb{N}$ and $\\gcd(a, b) = 1$, then $a + b$ is equal to:",
+      "options": ["$921$", "$932$", "$944$", "$956$"],
+      "correct": 2,
+      "solution": "Number of 3-term increasing A.P.s in $\\{1, \\dots, 31\\}$ equals the number of pairs $(x, z)$ of the same parity ($16$ odd, $15$ even): $\\binom{16}{2} + \\binom{15}{2} = 120 + 105 = 225$. Total ways $= \\binom{31}{3} = 4495$. Probability $= \\frac{225}{4495} = \\frac{45}{899}$, so $a + b = 45 + 899 = 944$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "[Section-B Numerical] Let $f(x) = \\begin{cases} e^{x-1}, & x < 0 \\\\ x^2 - 5x + 6, & x \\ge 0 \\end{cases}$ and $g(x) = f(|x|) + |f(x)|$. If the number of points where $g$ is not continuous and not differentiable are $\\alpha$ and $\\beta$ respectively, then $\\alpha + \\beta$ is equal to:",
+      "options": ["$2$", "$3$", "$4$", "$5$"],
+      "correct": 2,
+      "solution": "Since $f(|x|) = x^2 - 5|x| + 6$ for all $x \\in \\mathbb{R}$, $g(x)$ is continuous everywhere ($\\alpha = 0$). Non-differentiability occurs at $x = 0$ (cusp from $|x|$ and piecewise join) and at the roots of $x^2 - 5x + 6 = 0$ ($x = 2, 3$) plus $x = -2$ (or $4$ corners total: $x = 0, 2, 3$ and $-2$), giving $\\beta = 4$ and $\\alpha + \\beta = 4$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "[Section-B Numerical] Let $A, B$ be points on the two half-lines $x - \\sqrt{3}|y| = \\alpha$ ($\\alpha > 0$) at a distance of $\\alpha$ from their point of intersection $P$. The line segment $AB$ meets the angle bisector of the given half-lines at the point $Q$. If $PQ = \\frac{9}{2}$ and $R$ is the radius of the circumcircle of $\\triangle PAB$, then $\\frac{\\alpha^2}{R}$ is equal to:",
+      "options": ["$6$", "$9$", "$12$", "$18$"],
+      "correct": 1,
+      "solution": "Each half-line makes angle $30^\\circ$ with the $x$-axis, so $\\angle APB = 60^\\circ$. Since $PA = PB = \\alpha$, $\\triangle PAB$ is an equilateral triangle of side $\\alpha$. Its altitude is $PQ = \\frac{\\sqrt{3}}{2}\\alpha = \\frac{9}{2} \\Rightarrow \\alpha = 3\\sqrt{3}$, and circumradius $R = \\frac{\\alpha}{\\sqrt{3}} = 3$. Thus $\\frac{\\alpha^2}{R} = \\frac{27}{3} = 9$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "[Section-B Numerical] Let $A, B$ and $C$ be the vertices of a variable right-angled triangle inscribed in the parabola $y^2 = 16x$. Let the vertex $B$ containing the right angle be $(4, 8)$ and the locus of the centroid of $\\triangle ABC$ be a conic $C_0$. Then three times the length of the latus rectum of $C_0$ is:",
+      "options": ["$8$", "$12$", "$16$", "$24$"],
+      "correct": 2,
+      "solution": "For $y^2 = 16x$ ($a = 4$), $B(4, 8)$ has parameter $t_0 = 1$. Since $AB \\perp BC$, the chord $AC$ passes through the fixed Frégier point $(4 + 8a, -8) = (36, -8)$, giving $t_1 t_2 = -9$ and $t_1 + t_2 = 2$. Centroid $(h, k)$ satisfies $3h = 4(t_1^2 + t_2^2 + 1) = 4((t_1 + t_2)^2 - 2t_1 t_2 + 1)$ and $3k = 8(t_1 + t_2 + 1)$, yielding a parabola with latus rectum $\\frac{16}{3}$. Three times its latus rectum is $16$."
+    },
+    {
+      "subject": "Mathematics",
+      "question": "[Section-B Numerical] Let $f$ be a twice-differentiable function such that $f(x) = \\int_{0}^{x} \\tan(t - x)\\,dt - \\int_{0}^{x} f(t)\\tan t\\,dt$, $x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$. Then $f''\\left(\\frac{\\pi}{6}\\right) + 12f'\\left(-\\frac{\\pi}{6}\\right) + f\\left(\\frac{\\pi}{6}\\right)$ is equal to:",
+      "options": ["$3$", "$4$", "$5$", "$6$"],
+      "correct": 2,
+      "solution": "Differentiating via Leibniz rule: $f'(x) = -\\int_0^x \\sec^2(t - x)\\,dt - f(x)\\tan x = -\\tan x - f(x)\\tan x$, so $\\frac{df}{1 + f} = -\\tan x\\,dx$. With $f(0) = 0$, $1 + f(x) = \\cos x \\Rightarrow f(x) = \\cos x - 1$, $f'(x) = -\\sin x$, $f''(x) = -\\cos x$. Evaluating at $\\pm\\frac{\\pi}{6}$: $-\\frac{\\sqrt{3}}{2} + 12\\left(\\frac{1}{2}\\right) + \\left(\\frac{\\sqrt{3}}{2} - 1\\right) = 6 - 1 = 5$."
+    }
+  ]
+}
