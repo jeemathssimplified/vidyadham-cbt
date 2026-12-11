@@ -1,5 +1,12 @@
 [
   {
+    "id": "JMFT-13",
+    "title": "KCM Vidyadham JMFT-13 (08.12.2026) — Full Syllabus PCM",
+    "level": "Full Test",
+    "duration": 180,
+    "file": "papers/JMFT-13.json"
+  },
+  {
     "id": "SAMPLE-01",
     "title": "JEE Main Mathematics — Starter Test",
     "level": "Level 1",
