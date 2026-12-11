@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vidyadham JEE — NTA CBT Portal</title>
+  <title>Vidyadham JEE — NTA PCM CBT Portal</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -24,7 +24,10 @@
     .btn-success { background: var(--green); color: #fff; }
     .btn-warning { background: var(--purple); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
-    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 18px; }
+    .subject-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn { background: #e2e8f0; color: #1e293b; padding: 8px 16px; border-radius: 6px; font-weight: 600; }
+    .tab-btn.active { background: var(--blue); color: #fff; }
+    .exam-layout { display: grid; grid-template-columns: 1fr 300px; gap: 18px; }
     @media (max-width: 850px) { .exam-layout { grid-template-columns: 1fr; } }
     .q-header { display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 16px; font-weight: 600; }
     .q-text { font-size: 1.05rem; line-height: 1.65; margin-bottom: 20px; }
@@ -32,13 +35,13 @@
     .option:hover { border-color: #93c5fd; background: #eff6ff; }
     .option.selected { border-color: var(--blue); background: #dbeafe; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
-    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
-    .p-btn { padding: 8px 0; border-radius: 6px; font-weight: 600; background: #e2e8f0; color: #334155; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+    .p-btn { padding: 7px 0; border-radius: 5px; font-weight: 600; font-size: 0.85rem; background: #e2e8f0; color: #334155; }
     .p-btn.active { outline: 2px solid var(--navy); }
     .p-btn.answered { background: var(--green); color: #fff; }
     .p-btn.not-answered { background: var(--red); color: #fff; }
     .p-btn.marked { background: var(--purple); color: #fff; }
-    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.78rem; margin-top: 14px; color: #475569; }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.78rem; margin-top: 12px; color: #475569; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
     .hidden { display: none !important; }
     .sol-box { margin-top: 14px; padding: 12px; background: #f8fafc; border-left: 4px solid var(--blue); border-radius: 4px; font-size: 0.92rem; }
@@ -48,11 +51,11 @@
 
 <header>
   <h1>Vidyadham JEE — NTA Computer-Based Test Portal</h1>
-  <div id="timerBox" class="timer hidden">60:00</div>
+  <div id="timerBox" class="timer hidden">180:00</div>
 </header>
 
 <div class="container">
-  <!-- SCREEN 1: CANDIDATE LOGIN & PAPER SELECT -->
+  <!-- SCREEN 1: CANDIDATE LOGIN -->
   <div id="setupScreen" class="card setup-grid">
     <h2>Candidate Login & Paper Selection</h2>
     <label>Student Name
@@ -71,33 +74,36 @@
   </div>
 
   <!-- SCREEN 2: ACTIVE CBT EXAM -->
-  <div id="examScreen" class="exam-layout hidden">
-    <div class="card">
-      <div class="q-header">
-        <span id="qNumberLabel">Question 1</span>
-        <span style="color:#16a34a;">Marking: +4 / -1</span>
-      </div>
-      <div id="qBody" class="q-text"></div>
-      <div id="optionsList"></div>
+  <div id="examScreen" class="hidden">
+    <div id="subjectTabs" class="subject-tabs"></div>
+    <div class="exam-layout">
+      <div class="card">
+        <div class="q-header">
+          <span id="qNumberLabel">Question 1</span>
+          <span style="color:#16a34a;">Marking: +4 / -1</span>
+        </div>
+        <div id="qBody" class="q-text"></div>
+        <div id="optionsList"></div>
 
-      <div class="actions">
-        <button class="btn-success" onclick="saveAndNext()">Save & Next</button>
-        <button class="btn-warning" onclick="markForReview()">Mark for Review & Next</button>
-        <button class="btn-outline" onclick="clearResponse()">Clear Response</button>
-        <button class="btn-outline" onclick="prevQuestion()">Previous</button>
-        <button class="btn-primary" style="margin-left:auto;" onclick="submitExam()">Submit Test</button>
+        <div class="actions">
+          <button class="btn-success" onclick="saveAndNext()">Save & Next</button>
+          <button class="btn-warning" onclick="markForReview()">Mark for Review & Next</button>
+          <button class="btn-outline" onclick="clearResponse()">Clear Response</button>
+          <button class="btn-outline" onclick="prevQuestion()">Previous</button>
+          <button class="btn-primary" style="margin-left:auto;" onclick="submitExam()">Submit Test</button>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h3 style="font-size:1rem;">Question Palette</h3>
-      <div class="legend">
-        <span><i class="dot" style="background:#16a34a;"></i>Answered</span>
-        <span><i class="dot" style="background:#dc2626;"></i>Not Answered</span>
-        <span><i class="dot" style="background:#7c3aed;"></i>Marked Review</span>
-        <span><i class="dot" style="background:#e2e8f0;"></i>Not Visited</span>
+      <div class="card">
+        <h3 style="font-size:1rem;">Question Palette</h3>
+        <div class="legend">
+          <span><i class="dot" style="background:#16a34a;"></i>Answered</span>
+          <span><i class="dot" style="background:#dc2626;"></i>Not Answered</span>
+          <span><i class="dot" style="background:#7c3aed;"></i>Marked Review</span>
+          <span><i class="dot" style="background:#e2e8f0;"></i>Not Visited</span>
+        </div>
+        <div id="paletteGrid" class="palette-grid"></div>
       </div>
-      <div id="paletteGrid" class="palette-grid"></div>
     </div>
   </div>
 
@@ -112,15 +118,14 @@
 </div>
 
 <script>
-  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
   const SUBMIT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz1v67O1-hgECAHSj8Cfr_v0A4i_oWgSJN2clrExPEVe53kxz9cPUuKgzriV5D2cItM/exec";
 
   let paperCatalog = [];
   let activePaper = null;
   let currentIdx = 0;
   let responses = [];
-  let status = []; // 'unvisited', 'not-answered', 'answered', 'marked'
-  let timeLeft = 3600;
+  let status = [];
+  let timeLeft = 10800;
   let timerInterval = null;
 
   function renderMath(el) {
@@ -161,6 +166,16 @@
     activePaper = await res.json();
     activePaper.meta = meta;
 
+    activePaper.questions.forEach((q, i) => {
+      if (!q.subject) {
+        if (activePaper.questions.length === 75) {
+          q.subject = i < 25 ? "Physics" : i < 50 ? "Chemistry" : "Mathematics";
+        } else {
+          q.subject = "Mathematics";
+        }
+      }
+    });
+
     const total = activePaper.questions.length;
     responses = Array(total).fill(null);
     status = Array(total).fill("unvisited");
@@ -184,12 +199,27 @@
     }, 1000);
   }
 
+  function renderSubjectTabs() {
+    const subjects = [...new Set(activePaper.questions.map(q => q.subject))];
+    const currentSub = activePaper.questions[currentIdx].subject;
+    const tabBox = document.getElementById("subjectTabs");
+    if (subjects.length <= 1) {
+      tabBox.innerHTML = "";
+      return;
+    }
+    tabBox.innerHTML = subjects.map(sub => {
+      const firstIdx = activePaper.questions.findIndex(q => q.subject === sub);
+      return `<button class="tab-btn ${sub === currentSub ? 'active' : ''}" onclick="loadQuestion(${firstIdx})">${sub}</button>`;
+    }).join("");
+  }
+
   function loadQuestion(idx) {
     currentIdx = idx;
     if (status[idx] === "unvisited") status[idx] = "not-answered";
     const q = activePaper.questions[idx];
 
-    document.getElementById("qNumberLabel").textContent = `Question ${idx + 1} of ${activePaper.questions.length}`;
+    renderSubjectTabs();
+    document.getElementById("qNumberLabel").textContent = `[${q.subject}] Question ${idx + 1} of ${activePaper.questions.length}`;
     const qBody = document.getElementById("qBody");
     qBody.innerHTML = q.question;
 
@@ -245,10 +275,18 @@
     clearInterval(timerInterval);
 
     let correct = 0, incorrect = 0, unattempted = 0;
+    const subScores = {};
+
     activePaper.questions.forEach((q, i) => {
+      if (!subScores[q.subject]) subScores[q.subject] = 0;
       if (responses[i] === null) unattempted++;
-      else if (responses[i] === q.correct) correct++;
-      else incorrect++;
+      else if (responses[i] === q.correct) {
+        correct++;
+        subScores[q.subject] += 4;
+      } else {
+        incorrect++;
+        subScores[q.subject] -= 1;
+      }
     });
     const netScore = correct * 4 - incorrect * 1;
 
@@ -256,8 +294,13 @@
     document.getElementById("timerBox").classList.add("hidden");
     document.getElementById("resultScreen").classList.remove("hidden");
 
+    const subCards = Object.entries(subScores).map(([sub, sc]) =>
+      `<div class="card"><strong>${sub}</strong><div style="font-size:1.3rem;color:#0f172a;">${sc} / 100</div></div>`
+    ).join("");
+
     document.getElementById("scoreSummary").innerHTML = `
-      <div class="card"><strong>Net Score</strong><div style="font-size:1.5rem;color:#1d4ed8;">${netScore} / ${activePaper.questions.length * 4}</div></div>
+      <div class="card"><strong>Total Net Score</strong><div style="font-size:1.5rem;color:#1d4ed8;">${netScore} / ${activePaper.questions.length * 4}</div></div>
+      ${subCards}
       <div class="card"><strong>Correct (+4)</strong><div style="font-size:1.5rem;color:#16a34a;">${correct}</div></div>
       <div class="card"><strong>Incorrect (-1)</strong><div style="font-size:1.5rem;color:#dc2626;">${incorrect}</div></div>
       <div class="card"><strong>Unattempted</strong><div style="font-size:1.5rem;color:#64748b;">${unattempted}</div></div>
@@ -269,7 +312,7 @@
       const rightAns = String.fromCharCode(65 + q.correct);
       return `
         <div style="border-bottom:1px solid #e2e8f0;padding:16px 0;">
-          <div><strong>Q${i + 1}.</strong> ${q.question}</div>
+          <div><strong>Q${i + 1} [${q.subject}].</strong> ${q.question}</div>
           <div style="margin-top:8px;font-size:0.9rem;">
             Your Answer: <strong>${userAns}</strong> | Correct Answer: <strong style="color:#16a34a;">${rightAns}</strong>
           </div>
