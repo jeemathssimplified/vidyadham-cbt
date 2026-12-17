@@ -411,9 +411,14 @@ function drawHome(){
       line += ' · ' + t.durationMin + ' min · ' + (PATTERN_NAME[t.pattern] || t.pattern);
       if (a && a.status === 'SUBMITTED'){
         badge = '<span class="badge">Submitted</span>';
-        act = '<div><b>Score: ' + esc(a.score) + ' / ' + esc(a.maxScore) + '</b></div>' +
+        const allowed = t.attemptsAllowed === 'UNLIMITED' ? Infinity : (Number(t.attemptsAllowed) || 1);
+        const multi = allowed > 1;
+        act = '<div><b>' + (multi ? 'Attempt ' + a.used + ' score: ' : 'Score: ') + esc(a.score) + ' / ' + esc(a.maxScore) + '</b>' +
+              (multi && a.used > 1 ? '<span class="small"> · First attempt: ' + esc(a.firstScore) + ' · Best: ' + esc(a.best) + '</span>' : '') + '</div>' +
               (t.reviewOpen ? '<button class="btn blue full" data-rev="' + esc(t.paperId) + '">Answer Key &amp; Analysis</button>'
-                            : '<div class="small">Answer key opens after the test window closes' + (t.mode !== 'PRACTICE' || t.end ? ' (' + fmtTime(t.end) + ')' : '') + '.</div>');
+                            : '<div class="small">Answer key opens after the test window closes' + (t.mode !== 'PRACTICE' || t.end ? ' (' + fmtTime(t.end) + ')' : '') + '.</div>') +
+              (st === 'LIVE' && a.used < allowed ? '<button class="btn pri full" data-start="' + esc(t.paperId) + '">Attempt again' +
+                 (allowed === Infinity ? '' : ' (' + (allowed - a.used) + ' left)') + '</button>' : '');
       } else if (a && a.status === 'IN_PROGRESS'){
         act = '<button class="btn pri full" data-start="' + esc(t.paperId) + '">Resume Test</button>';
       } else if (st === 'LIVE'){
@@ -447,7 +452,7 @@ function openInstr(paperId){
   $('insExits').textContent = '3';
   $('codeWrap').classList.toggle('hide', !(chosen.needsCode && !(chosen.attempt && chosen.attempt.status === 'IN_PROGRESS')));
   $('chkAgree').checked = false; $('btnBegin').disabled = true; $('insMsg').textContent = '';
-  $('btnBegin').textContent = chosen.attempt && chosen.attempt.status === 'IN_PROGRESS' ? 'Resume test' : 'I am ready to begin';
+  $('btnBegin').textContent = chosen.attempt && chosen.attempt.status === 'IN_PROGRESS' ? 'Resume test' : chosen.attempt ? 'Begin new attempt' : 'I am ready to begin';
   show('scrInstr');
 }
 async function beginTest(){
@@ -701,7 +706,7 @@ async function openReview(paperId){
     const d = await api('review', {paperId});
     const pack = await loadPack(d.packFile, d.packKey);
     const byQ = {}; d.questions.forEach(x => byQ[x.q] = x);
-    let h = '<div class="card g"><h2 style="margin-top:0">' + esc(d.title) + '</h2><div style="font-size:22px"><b>' + d.score + ' / ' + d.maxScore + '</b></div>' +
+    let h = '<div class="card g"><h2 style="margin-top:0">' + esc(d.title) + '</h2>' + (d.attemptsUsed > 1 ? '<div class="small">Showing attempt ' + d.attemptNo + ' of ' + d.attemptsUsed + '</div>' : '') + '<div style="font-size:22px"><b>' + d.score + ' / ' + d.maxScore + '</b></div>' +
       '<div>Correct ' + d.correct + ' · Wrong ' + d.wrong + ' · Not attempted ' + d.unattempted + '</div>' +
       (d.rank ? '<div><b>Rank ' + d.rank.rank + ' of ' + d.rank.of + '</b> · Percentile ' + d.rank.percentile + ' · Top score ' + d.rank.top + ' · Batch average ' + d.rank.average + '</div>' : '') +
       (d.solutionsLink ? '<a class="btn blue full" style="display:block;text-align:center;text-decoration:none" href="' + esc(d.solutionsLink) + '" target="_blank" rel="noopener">Open full solutions (PDF)</a>' : '') + '</div>' +
