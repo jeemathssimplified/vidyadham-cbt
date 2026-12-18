@@ -336,6 +336,14 @@ function renderMath(el){
 
 /* ---------- unlock paper pack (AES-GCM) ---------- */
 const b64ToBuf = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+/* download the (locked) paper file early, while the student reads the instructions */
+function prefetchPack(file){
+  if (!file) return;
+  const k = 'vjp_pack_' + file;
+  try{ if (sessionStorage.getItem(k)) return; }catch(e){}
+  fetch('papers/' + encodeURIComponent(file)).then(r => r.ok ? r.json() : null)
+    .then(j => { if (j && j.ct){ try{ sessionStorage.setItem(k, JSON.stringify(j)); }catch(e){} } }).catch(() => {});
+}
 async function loadPack(file, keyB64){
   const cacheKey = 'vjp_pack_' + file;
   let packJson = null;
@@ -343,7 +351,7 @@ async function loadPack(file, keyB64){
   if (!packJson){
     let lastE;
     for (let i = 0; i < 4 && !packJson; i++){
-      try{ const r = await fetch('papers/' + encodeURIComponent(file) + '?v=' + Date.now().toString().slice(0,-5), {cache:'no-store'});
+      try{ const r = await fetch('papers/' + encodeURIComponent(file), {cache: i ? 'reload' : 'default'});
            if (!r.ok) throw new Error('Paper file not found (' + r.status + ')'); packJson = await r.json(); }
       catch(e){ lastE = e; await sleep(1500 * (i + 1)); }
     }
@@ -366,16 +374,17 @@ async function doLogin(){
   $('btnLogin').disabled = true;
   try{
     const d = await api('login', {roll, password: pw, device: deviceInfo()});
+    const pre = d.tests; delete d.tests;
     session = d; LS.set('vjp_session', d); $('inPw').value = '';
     m.textContent = '';
-    afterLogin();
+    afterLogin(pre);
   }catch(e){ m.className = 'msg err'; m.textContent = e.message; }
   $('btnLogin').disabled = false;
 }
-function afterLogin(){
+function afterLogin(pre){
   $('who').innerHTML = esc(session.name) + '<br>' + esc(session.roll) + ' · ' + esc(session.batch);
   if (session.mustChange){ show('scrChpw'); return; }
-  loadHome();
+  loadHome(pre);
 }
 async function doChpw(){
   const m = $('chpwMsg'); m.className = 'msg';
@@ -390,11 +399,11 @@ async function doChpw(){
 }
 
 let homeTimer = null, testsCache = [];
-async function loadHome(){
+async function loadHome(pre){
   show('scrHome');
   const box = $('homeList'); box.innerHTML = '<div class="card">Loading your tests…</div>';
   try{
-    const d = await api('tests');
+    const d = Array.isArray(pre) ? {tests: pre} : await api('tests');
     testsCache = d.tests; drawHome();
     clearInterval(homeTimer); homeTimer = setInterval(drawHome, 1000);
   }catch(e){ if (e.message !== 'SESSION_ENDED') box.innerHTML = '<div class="card msg err">' + esc(e.message) + '</div>'; }
@@ -452,6 +461,7 @@ let chosen = null;
 function openInstr(paperId){
   chosen = testsCache.find(t => t.paperId === paperId); if (!chosen) return;
   clearInterval(homeTimer);
+  prefetchPack(chosen.packFile);
   $('insTitle').textContent = chosen.title;
   const arya = chosen.pattern !== 'JEE-MAIN';
   $('insPaper').innerHTML = '<div class="card g small">' +
@@ -810,6 +820,7 @@ $('drawer').addEventListener('click', e => { const g = e.target.closest('[data-g
 $('btnPreview').onclick = doPreview;
 
 (function boot(){
+  try{ fetch(API_URL, {method:'GET', cache:'no-store'}).catch(() => {}); }catch(e){}   // wake the exam server early
   if (!/^https:\/\/script\.google\.com\//.test(API_URL)) $('cfgWarn').style.display = 'block';
   if (location.hash === '#preview'){ show('scrPreview'); return; }
   if (!window.crypto || !crypto.subtle){ $('loginMsg').className = 'msg err'; $('loginMsg').textContent = 'This browser is too old. Please open the portal in Chrome.'; }
