@@ -71,6 +71,7 @@ table.t th{background:var(--orange)}
 .qbody{flex:1;overflow-y:auto;padding:12px 14px 20px;position:relative;-webkit-overflow-scrolling:touch}
 .stem{line-height:1.55;font-size:17px}
 .stem img,.opt img{max-width:100%;height:auto}
+.qfig{display:block;max-width:min(100%,330px);height:auto;margin:8px 0}
 .multbox{margin:12px 0;padding:10px;border:2px dashed #E8892B;background:#FFF6EC;border-radius:6px;font-weight:bold}
 .opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #999;border-radius:8px;padding:10px;background:#fff}
@@ -88,6 +89,7 @@ table.t th{background:var(--orange)}
 .stem{overflow-wrap:break-word}
 .stem .katex,.opt .katex{font-size:1.08em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.tt{border-collapse:collapse;font-size:15px;margin:2px 0}.tt th,.tt td{border:1px solid #777;padding:2px 9px;text-align:center}
 .modal table.t{font-size:13px} .modal table.t th,.modal table.t td{padding:4px 2px}
 .wm{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;opacity:.085;display:flex;flex-wrap:wrap;align-content:flex-start;transform:rotate(-24deg) scale(1.5)}
 .wm span{font-size:16px;padding:26px 22px;white-space:nowrap;font-weight:bold}
@@ -507,13 +509,14 @@ function stateOf(q){
   return ex.visited[q] ? 'na' : 'nv';
 }
 function secOf(i){ return ex.sections.findIndex(s => i >= s.from && i < s.from + s.count); }
-function secName(s, i){
-  const n = String.fromCharCode(65 + i);
-  return 'Section ' + n + (s.type === 'MCQ' ? ' (MCQ)' : (ex.pattern === 'JEE-MAIN' ? ' (Numerical)' : ' (Integer)'));
+function secName(s, i, short){
+  const t = s.type === 'MCQ' ? 'MCQ' : (ex.pattern === 'JEE-MAIN' ? (short ? 'Num' : 'Numerical') : 'Integer');
+  if (s.subject){ const sub = short ? ({Physics:'Phy', Chemistry:'Chem', Mathematics:'Maths'}[s.subject] || s.subject) : s.subject; return sub + (short ? ' ' : ' – ') + t; }
+  return 'Section ' + String.fromCharCode(65 + i) + ' (' + t + ')';
 }
 function drawSecbar(){
   const cur = secOf(ex.idx);
-  $('secbar').innerHTML = ex.sections.map((s, i) => '<button class="' + (i === cur ? 'on' : '') + '" data-sec="' + i + '">' + secName(s, i) + '</button>').join('');
+  $('secbar').innerHTML = ex.sections.map((s, i) => '<button class="' + (i === cur ? 'on' : '') + '" data-sec="' + i + '">' + secName(s, i, 1) + '</button>').join('');
   $('secbar').classList.toggle('hide', ex.sections.length < 2);
 }
 function accTime(){
@@ -534,7 +537,7 @@ function drawQ(){
   const q = qid(ex.idx), Q = ex.pack.map[q], type = qType(q);
   $('qNo').textContent = 'Question ' + (ex.idx + 1) + ' of ' + ex.order.length;
   $('qMarks').textContent = Q.marks ? Q.marks : (ex.pattern === 'JEE-MAIN' ? '+4, −1' : '');
-  let h = '<div class="stem">' + Q.stem + '</div>' + (Q.img ? '<div><img src="' + Q.img + '" alt=""></div>' : '');
+  let h = '<div class="stem">' + Q.stem + '</div>' + (Q.img ? '<img class="qfig" src="' + Q.img + '" alt="">' : '');
   if (type === 'MCQ'){
     const perm = ex.layout.opts[q] || [1,2,3,4];
     h += '<div class="opts">' + perm.map((orig, pos) =>
@@ -687,6 +690,11 @@ function chapterTable(ch){
     '<tr><td style="text-align:left">' + esc(c.chapter) + '</td><td>' + c.total + '</td><td>' + c.correct + '</td><td>' + c.wrong + '</td><td>' + c.unattempted +
     '</td><td class="' + (c.weak ? 'weak' : '') + '">' + c.accuracy + '%' + (c.weak ? ' WEAK' : '') + '</td></tr>').join('') + '</table>';
 }
+function subjectTable(sb){
+  if (!sb || sb.length < 2) return '';
+  return '<div class="card"><b>Subject-wise score</b><table class="t"><tr><th>Subject</th><th>Score</th><th>✔</th><th>✘</th><th>Skip</th></tr>' + sb.map(x =>
+    '<tr><td style="text-align:left">' + esc(x.subject) + '</td><td><b>' + x.score + '</b> / ' + x.max + '</td><td>' + x.correct + '</td><td>' + x.wrong + '</td><td>' + x.unattempted + '</td></tr>').join('') + '</table></div>';
+}
 function showResult(d){
   closeModal(); show('scrResult');
   const mm = Math.floor((d.timeTakenSec || 0) / 60), ss = (d.timeTakenSec || 0) % 60;
@@ -694,6 +702,7 @@ function showResult(d){
     '<div style="font-size:26px"><b>' + d.score + ' / ' + d.maxScore + '</b></div>' +
     '<div>Correct: <b>' + d.correct + '</b> · Wrong: <b>' + d.wrong + '</b> · Not attempted: <b>' + d.unattempted + '</b></div>' +
     '<div class="small">Time taken: ' + mm + ' min ' + ss + ' s' + (d.negativeLost ? ' · Marks lost to negative marking: ' + d.negativeLost : '') + '</div></div>' +
+    subjectTable(d.subjects) +
     '<div class="card"><b>Chapter-wise performance</b> <span class="small">(below 50% = weak)</span>' + chapterTable(d.chapters) + '</div>' +
     (d.negativeLost >= 8 ? '<div class="card o small"><b>Tip:</b> you lost ' + d.negativeLost + ' marks to wrong answers. In JEE Main, if you cannot remove at least two options, skipping is usually better than guessing.</div>' : '') +
     '<div class="card small">' + (d.reviewOpen ? 'The answer key is open now.' : 'The answer key, solutions, your silly-mistake list, and rank open after the test window closes' + (d.keyOpensAt ? ' (' + fmtTime(d.keyOpensAt) + ')' : '') + '.') + '</div>' +
@@ -710,7 +719,7 @@ async function openReview(paperId){
       '<div>Correct ' + d.correct + ' · Wrong ' + d.wrong + ' · Not attempted ' + d.unattempted + '</div>' +
       (d.rank ? '<div><b>Rank ' + d.rank.rank + ' of ' + d.rank.of + '</b> · Percentile ' + d.rank.percentile + ' · Top score ' + d.rank.top + ' · Batch average ' + d.rank.average + '</div>' : '') +
       (d.solutionsLink ? '<a class="btn blue full" style="display:block;text-align:center;text-decoration:none" href="' + esc(d.solutionsLink) + '" target="_blank" rel="noopener">Open full solutions (PDF)</a>' : '') + '</div>' +
-      '<div class="card"><b>Chapter-wise performance</b>' + chapterTable(d.chapters) + '</div>';
+      subjectTable(d.subjects) + '<div class="card"><b>Chapter-wise performance</b>' + chapterTable(d.chapters) + '</div>';
     if (d.silly && d.silly.length){
       const posOf = {}; (d.layout.order || []).forEach((q, i) => posOf[q] = i + 1);
       h += '<div class="card o"><b>Likely silly mistakes — revise these first</b><ul class="small">' + d.silly.map(s =>
@@ -720,8 +729,8 @@ async function openReview(paperId){
     (d.layout.order || Object.keys(byQ)).forEach((q, i) => {
       const x = byQ[q], Q = pack.map[q]; if (!x || !Q) return;
       const tag = x.res === 'C' ? '✔ Correct' : x.res === 'W' ? '✘ Wrong' : '— Not attempted';
-      h += '<div class="rv ' + x.res + '"><div class="tag"><b>Q' + (i + 1) + '</b> · ' + tag + ' (' + (x.marks > 0 ? '+' : '') + x.marks + ') · ' + esc(x.chapter) + (x.difficulty ? ' · ' + esc(x.difficulty) : '') + ' · ' + Math.round(x.timeSec) + ' s</div>' +
-           '<div class="stem">' + Q.stem + '</div>' + (Q.img ? '<img src="' + Q.img + '" alt="" style="max-width:100%">' : '');
+      h += '<div class="rv ' + x.res + '"><div class="tag"><b>Q' + (i + 1) + '</b> · ' + tag + ' (' + (x.marks > 0 ? '+' : '') + x.marks + ') · ' + (x.subject ? esc(x.subject) + ' · ' : '') + esc(x.chapter) + (x.difficulty ? ' · ' + esc(x.difficulty) : '') + ' · ' + Math.round(x.timeSec) + ' s</div>' +
+           '<div class="stem">' + Q.stem + '</div>' + (Q.img ? '<img class="qfig" src="' + Q.img + '" alt="">' : '');
       if (x.type === 'MCQ'){
         const perm = (d.layout.opts || {})[q] || [1,2,3,4];
         h += '<div class="opts">' + perm.map((orig, pos) => {
@@ -750,7 +759,7 @@ async function doPreview(){
     m.textContent = '';
     const qs = pack.meta.questions;
     $('pvOut').innerHTML = '<div class="card g"><b>' + esc(pack.meta.title || '') + '</b> · ' + qs.length + ' questions</div>' + qs.map(Q =>
-      '<div class="rv"><div class="tag"><b>Q' + esc(Q.q) + '</b> · ' + esc(Q.type) + (Q.marks ? ' · ' + esc(Q.marks) : '') + '</div><div class="stem">' + Q.stem + '</div>' + (Q.img ? '<img src="' + Q.img + '" style="max-width:100%">' : '') +
+      '<div class="rv"><div class="tag"><b>Q' + esc(Q.q) + '</b> · ' + esc(Q.type) + (Q.marks ? ' · ' + esc(Q.marks) : '') + '</div><div class="stem">' + Q.stem + '</div>' + (Q.img ? '<img class="qfig" src="' + Q.img + '" alt="">' : '') +
       (Q.type === 'MCQ' ? '<div class="opts">' + Q.options.map((o, i) => '<div class="opt"><span class="ol">(' + (i + 1) + ')</span><span>' + o + '</span></div>').join('') + '</div>' : '') + '</div>').join('');
     renderMath($('pvOut'));
   }catch(e){ m.className = 'msg err'; m.textContent = 'Could not open: wrong file name or key. (' + e.message + ')'; }
