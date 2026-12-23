@@ -51,6 +51,11 @@ label{display:block;margin:10px 0 4px;font-weight:bold}
 .msg.err{color:#B00020}
 .msg.ok{color:#1B6E25}
 .sec-title{font-size:18px;font-weight:bold;margin:18px 0 6px;border-bottom:2px solid var(--orange2);padding-bottom:4px}
+.tabs{display:flex;gap:6px;margin:10px 0 4px;border-bottom:3px solid var(--orange2)}
+.tabs button{flex:1;min-width:0;border:1px solid #E9C9A6;border-bottom:0;background:#FFF6EC;color:#000;border-radius:8px 8px 0 0;padding:11px 4px;font-size:16px;font-weight:bold;line-height:1.2}
+.tabs button.on{background:var(--orange2)}
+.tabs .n{display:inline-block;background:var(--nta-green);color:#fff;border-radius:9px;padding:1px 7px;font-size:12px;white-space:nowrap}
+@media (max-width:480px){.tabs button{font-size:15px}}
 .test{display:flex;flex-direction:column;gap:6px}
 .test .t1{font-weight:bold;font-size:18px}
 .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;border:1px solid #444;background:#fff}
@@ -170,6 +175,7 @@ table.t th{background:var(--orange)}
 
 <!-- ======================= HOME / TEST LIST ======================= -->
 <div class="wrap hide" id="scrHome">
+  <div class="tabs hide" id="homeTabs" role="tablist"></div>
   <div id="homeList"></div>
   <button class="btn full" id="btnRefresh">Refresh</button>
   <button class="btn full" id="btnLogout">Logout</button>
@@ -382,6 +388,7 @@ async function doLogin(){
   $('btnLogin').disabled = false;
 }
 function afterLogin(pre){
+  homeTab = null;
   $('who').innerHTML = esc(session.name) + '<br>' + esc(session.roll) + ' · ' + esc(session.batch);
   if (session.mustChange){ show('scrChpw'); return; }
   loadHome(pre);
@@ -398,13 +405,43 @@ async function doChpw(){
   }catch(e){ m.className = 'msg err'; m.textContent = e.message; }
 }
 
-let homeTimer = null, testsCache = [];
+let homeTimer = null, testsCache = [], homeTab = null;
+/* ---------- home tabs ----------
+   Mathematics tab: PaperId starts with MFT- or JM-, or the Title says Mathematics / Maths (and not PCM, Physics or Chemistry).
+   Aryabhatta tests are hidden for now. To bring them back in their own tab, change SHOW_ARYABHATTA to true.
+   Everything else goes to the PCM tab. */
+const SHOW_ARYABHATTA = false;
+const TABS = [['PCM', 'CBT PCM Full Test'], ['MATH', 'CBT Maths Full Test'], ['ARYA', 'Aryabhatta Practice']];
+function tabOf(t){
+  if (t.pattern !== 'JEE-MAIN') return 'ARYA';
+  const title = String(t.title || '');
+  if (/^(MFT|JM)-/i.test(String(t.paperId || ''))) return 'MATH';
+  return /\bmath(s|ematics)?\b/i.test(title) && !/\b(pcm|physics|chemistry)\b/i.test(title) ? 'MATH' : 'PCM';
+}
+function liveNow(t, now){
+  return (t.status === 'LIVE' || (t.status === 'UPCOMING' && t.start && now >= t.start)) && !(t.end && now >= t.end);
+}
+function pickTab(){   // a test in progress always wins; then the student's own choice; then a tab with a live test
+  const running = testsCache.find(t => t.attempt && t.attempt.status === 'IN_PROGRESS');
+  if (running){ homeTab = tabOf(running); return; }
+  if (homeTab) return;
+  const now = serverNow(), first = testsCache.find(t => liveNow(t, now) && !t.attempt) || testsCache[0];
+  homeTab = first ? tabOf(first) : 'PCM';
+}
+function drawTabs(now){
+  const html = TABS.filter(([k]) => k !== 'ARYA' || testsCache.some(t => tabOf(t) === 'ARYA')).map(([k, name]) => {
+    const n = testsCache.filter(t => tabOf(t) === k && liveNow(t, now)).length;
+    return '<button role="tab" data-tab="' + k + '" aria-selected="' + (k === homeTab) + '" class="' + (k === homeTab ? 'on' : '') + '">' + name + (n ? ' <span class="n">' + n + ' live</span>' : '') + '</button>'; }).join('');
+  const el = $('homeTabs'); el.classList.remove('hide');
+  if (el.dataset.h !== html){ el.innerHTML = html; el.dataset.h = html; }
+}
 async function loadHome(pre){
   show('scrHome');
+  $('homeTabs').classList.add('hide');
   const box = $('homeList'); box.innerHTML = '<div class="card">Loading your tests…</div>';
   try{
     const d = Array.isArray(pre) ? {tests: pre} : await api('tests');
-    testsCache = d.tests; drawHome();
+    testsCache = d.tests.filter(t => SHOW_ARYABHATTA || tabOf(t) !== 'ARYA'); pickTab(); drawHome();
     clearInterval(homeTimer); homeTimer = setInterval(drawHome, 1000);
   }catch(e){ if (e.message !== 'SESSION_ENDED') box.innerHTML = '<div class="card msg err">' + esc(e.message) + '</div>'; }
 }
@@ -413,11 +450,10 @@ function cd(ms){ if (ms <= 0) return '0s'; const s = Math.floor(ms/1000), d = Ma
 function drawHome(){
   if ($('scrHome').classList.contains('hide')){ clearInterval(homeTimer); return; }
   const now = serverNow();
-  const groups = [['JEE Main Tests', t => t.pattern === 'JEE-MAIN'], ['Aryabhatta Practice', t => t.pattern !== 'JEE-MAIN']];
+  drawTabs(now);
   let html = '';
-  groups.forEach(([name, f]) => {
-    const list = testsCache.filter(f); if (!list.length) return;
-    html += '<div class="sec-title">' + name + '</div>';
+  [homeTab].forEach(tab => {
+    const list = testsCache.filter(t => tabOf(t) === tab);
     list.forEach(t => {
       let st = t.status;
       if (st === 'UPCOMING' && t.start && now >= t.start) st = 'LIVE';
@@ -450,7 +486,7 @@ function drawHome(){
       html += '<div class="card test"><div class="t1">' + esc(t.title) + ' ' + badge + '</div><div class="small">' + esc(line) + '</div>' + act + '</div>';
     });
   });
-  if (!html) html = '<div class="card">No tests for your batch yet.</div>';
+  if (!html) html = '<div class="card">No ' + (TABS.find(x => x[0] === homeTab) || TABS[0])[1] + ' for your batch yet.</div>';
   $('homeList').innerHTML = html;
 }
 
@@ -797,6 +833,7 @@ $('inPw').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); }
 $('btnChpw').onclick = doChpw;
 $('btnRefresh').onclick = loadHome;
 $('btnLogout').onclick = async () => { try{ await api('logout', {}, {tries:1}); }catch(e){} session = null; LS.del('vjp_session'); $('who').textContent=''; show('scrLogin'); };
+$('homeTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ homeTab = b.dataset.tab; drawHome(); } });
 $('homeList').addEventListener('click', e => { const s = e.target.closest('[data-start]'), r = e.target.closest('[data-rev]');
   if (s) openInstr(s.dataset.start); if (r) openReview(r.dataset.rev); });
 $('chkAgree').onchange = () => $('btnBegin').disabled = !$('chkAgree').checked;
